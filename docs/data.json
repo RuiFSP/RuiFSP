@@ -19,12 +19,12 @@
       "name": "accountable",
       "html_url": "https://github.com/RuiFSP/accountable",
       "description": "The Native Software Engineer in the Agentic Era",
-      "stargazers_count": 1,
+      "stargazers_count": 2,
       "forks_count": 0,
       "language": "TypeScript",
       "fork": true,
-      "pushed_at": "2026-12-02T23:57:00Z",
-      "size": 20004
+      "pushed_at": "2026-12-04T19:55:57Z",
+      "size": 20528
     },
     {
       "name": "advent_code_2024",
@@ -254,10 +254,10 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-01T23:22:57Z",
-      "size": 7097
+      "pushed_at": "2026-12-03T04:31:16Z",
+      "size": 7098
     }
   ],
-  "prs_total": 147,
+  "prs_total": 148,
   "issues_total": 9
 }
