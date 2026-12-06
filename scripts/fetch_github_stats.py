@@ -3,9 +3,14 @@
 
 Avoids unauthenticated rate-limit hits on every page load.
 Site JS prefers ./data.json and falls back to live API.
+
+Failure policy: if the API is unreachable but a previous data.json exists,
+keep it and exit 0 (the nightly run stays green; the site serves the last
+known snapshot). Only fail when there is no usable snapshot at all.
 """
 import json
 import os
+import sys
 import urllib.request
 
 USER = os.environ.get("GITHUB_USER", "RuiFSP")
@@ -19,22 +24,31 @@ def get(url):
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)
 
+def try_get(url, default, label):
+    """Non-fatal fetch: log and return the default instead of raising."""
+    try:
+        return get(url)
+    except Exception as e:
+        print(f"warning: {label} failed ({e}); using {default!r}")
+        return default
+
 def main():
-    user = get(f"https://api.github.com/users/{USER}")
-    repos = get(f"https://api.github.com/users/{USER}/repos?per_page=100")
+    user = try_get(f"https://api.github.com/users/{USER}", {}, "user profile")
+    repos = try_get(f"https://api.github.com/users/{USER}/repos?per_page=100", None, "repos list")
+
+    if repos is None:
+        # No repo data at all: keep the previous snapshot if there is one.
+        if os.path.exists(OUT):
+            print(f"repos fetch failed; keeping existing {OUT}")
+            return 0
+        print("error: repos fetch failed and no previous snapshot exists", file=sys.stderr)
+        return 1
+
     # search API is rate-limit sensitive; tolerate failure
-    try:
-        prs = get(f"https://api.github.com/search/issues?q=type:pr+author:{USER}")
-        prs_total = prs.get("total_count", 0)
-    except Exception as e:
-        print(f"prs search failed: {e}")
-        prs_total = 0
-    try:
-        issues = get(f"https://api.github.com/search/issues?q=type:issue+author:{USER}")
-        issues_total = issues.get("total_count", 0)
-    except Exception as e:
-        print(f"issues search failed: {e}")
-        issues_total = 0
+    prs = try_get(f"https://api.github.com/search/issues?q=type:pr+author:{USER}",
+                  {"total_count": 0}, "PR search")
+    issues = try_get(f"https://api.github.com/search/issues?q=type:issue+author:{USER}",
+                     {"total_count": 0}, "issue search")
 
     slim_repos = [{
         "name": r.get("name"),
@@ -51,12 +65,20 @@ def main():
     data = {
         "user": {"login": user.get("login"), "followers": user.get("followers", 0)},
         "repos": slim_repos,
-        "prs_total": prs_total,
-        "issues_total": issues_total,
+        "prs_total": prs.get("total_count", 0),
+        "issues_total": issues.get("total_count", 0),
     }
-    with open(OUT, "w") as f:
+    # Note: no timestamp field on purpose. update-stats.yml only opens a PR
+    # when docs/data.json actually changes; a fetched_at that ticks every run
+    # would make it PR nightly regardless.
+
+    # Atomic write so a crash mid-write can never truncate data.json.
+    tmp = OUT + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
-    print(f"Wrote {OUT}: {len(slim_repos)} repos, prs={prs_total}, issues={issues_total}")
+    os.replace(tmp, OUT)
+    print(f"Wrote {OUT}: {len(slim_repos)} repos, prs={data['prs_total']}, issues={data['issues_total']}")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

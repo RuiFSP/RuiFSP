@@ -1,0 +1,92 @@
+# Single source of truth for projects shown in README.md and docs/index.html.
+#
+# Edit this file, then run:
+#   python scripts/sync_content.py          # regenerate the marked regions
+#   python scripts/sync_content.py --check  # verify only (used by CI)
+#
+# Fields:
+#   name             GitHub repo name (required, unique). Site card title and
+#                    FEATURED_META key.
+#   title            Display name for the README link (defaults to name).
+#   url              Repository URL (defaults to https://github.com/RuiFSP/<name>).
+#   readme           Include in the README "Featured Projects" table (default false).
+#   featured         Include in the site's Arsenal grid (default false).
+#                    Requires site_description, result and language.
+#   description      README table blurb (required when readme = true).
+#   stack            README table stack column (required when readme = true).
+#   site_description Site card blurb shown before JS hydration (featured only).
+#   result           Site card "Result:" line (featured only).
+#   language         Site card language badge (featured only).
+
+[[project]]
+name = "accountable"
+readme = true
+featured = true
+description = "Live sales CRM for small teams — dashboard, drag-and-drop pipeline board, Supabase Auth, full test gates"
+stack = ["Python", "FastAPI", "React", "TypeScript", "Supabase", "PostgreSQL", "Playwright"]
+site_description = "Sales CRM for a small team — FastAPI, React 19, Supabase Auth, drag-and-drop pipeline board."
+result = "Result: live on Render with unit + E2E test gates (pytest, Vitest, Playwright)"
+language = "TypeScript"
+
+[[project]]
+name = "llmzoomcamp-2026-final-project"
+readme = true
+featured = true
+description = "Portuguese food & wine RAG guide — eval harness, Docker Compose"
+stack = ["Python", "Qdrant", "Flask", "PostgreSQL", "Grafana", "GPT-4o", "Docker"]
+site_description = "Portuguese food & wine RAG guide — Qdrant, GPT-4o, eval harness, Docker Compose."
+result = "Result: shipped end-to-end RAG app with offline eval harness ✅"
+language = "Python"
+
+[[project]]
+name = "dezoomcamp-2026-final-project"
+readme = true
+featured = true
+description = "Batch data platform from ingestion to dashboard using cloud-native orchestration"
+stack = ["Python", "Bruin", "Terraform", "GCS", "BigQuery", "Streamlit", "Cloud Run"]
+site_description = "GitHub analytics platform — Terraform, GCS, BigQuery, Bruin, Cloud Run + CI/CD."
+result = "Result: infra-as-code analytics lakehouse, fully CI/CD'd"
+language = "Python"
+
+[[project]]
+name = "mlops-2025-final_project"
+title = "mlops-2025-final-project"
+readme = true
+featured = true
+description = "End-to-end MLOps lifecycle: tracking, packaging, deployment, monitoring"
+stack = ["Python", "FastAPI", "MLflow", "Prefect", "PostgreSQL", "Grafana", "Docker", "GitHub Actions"]
+site_description = "Premier League prediction — FastAPI, MLflow, Prefect, Grafana."
+result = "Result: 61.8% accuracy, tracked in MLflow, live Grafana dashboards"
+language = "Python"
+
+[[project]]
+name = "kedro-bike-demand-pipeline"
+readme = true
+featured = true
+description = "Production-style ML pipeline forecasting next-hour bike demand — Kedro orchestration, CatBoost, live Dash dashboard, fully Dockerised"
+stack = ["Python", "Kedro", "CatBoost", "Dash", "Docker Compose", "uv"]
+site_description = "Next-hour bike demand — Kedro, CatBoost, Dash dashboard, Dockerised."
+result = "Result: reproducible Kedro pipeline + interactive Dash dashboard"
+language = "Python"
+
+[[project]]
+name = "mlzoomcamp2024-final-project"
+readme = true
+featured = false
+description = "Production-style ML service with reproducible training and serving flow"
+stack = ["Python", "TensorFlow/Keras", "Flask", "Docker", "AWS Elastic Beanstalk", "Streamlit"]
+
+[[project]]
+name = "mlzoomcamp2024-midterm-project"
+title = "mlzoomcamp2024-midterm"
+readme = true
+featured = false
+description = "Cloud-deployed ML app with containerized training and inference pipeline"
+stack = ["Python", "scikit-learn", "XGBoost", "Docker", "AWS Elastic Beanstalk", "Streamlit"]
+
+[[project]]
+name = "llm_engineering"
+readme = true
+featured = false
+description = "Applied LLM experiments with RAG pipelines and agent workflows"
+stack = ["Jupyter Notebook", "Python", "Ollama", "OpenAI APIs", "Anthropic APIs", "Google Colab"]

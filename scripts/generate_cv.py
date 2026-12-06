@@ -1,8 +1,19 @@
 #!/usr/bin/env python3
 """Generate an ATS-optimized one-page ML Engineer CV as PDF."""
 
+from datetime import datetime
+
 from fpdf import FPDF
 import os
+import tomllib
+
+CAREER_TOML = os.path.join(os.path.dirname(__file__), "..", "content", "career.toml")
+
+
+def load_career():
+    """Read the shared career content (also used by scripts/sync_content.py)."""
+    with open(CAREER_TOML, "rb") as f:
+        return tomllib.load(f).get("entry", [])
 
 OUTPUT = os.path.join(os.path.dirname(__file__), "..", "docs", "Rui_Pinto_ML_Engineer_CV.pdf")
 
@@ -10,6 +21,8 @@ OUTPUT = os.path.join(os.path.dirname(__file__), "..", "docs", "Rui_Pinto_ML_Eng
 class CV(FPDF):
     def __init__(self):
         super().__init__("P", "mm", "A4")
+        # Pin metadata so regeneration is byte-identical (CI diff check).
+        self.set_creation_date(datetime(2026, 1, 1, 0, 0, 0))
         self.set_auto_page_break(auto=True, margin=10)
         self.add_page()
         self.l_margin = 15
@@ -105,75 +118,37 @@ for comp in competencies:
 cv.ln(1.5)
 
 # -- EXPERIENCE --
+# Rendered from content/career.toml (shared with the site's Career section).
+# Spacing rules below are uniform: heading -> 1mm, role title -> 1mm,
+# end of entry -> 1.5mm. The previous hand-tuned per-section values varied
+# by +/-0.5mm; net height change is about -0.5mm (verified: still 1 page).
+career = load_career()
 cv.section_title("Experience")
 
-# Deloitte — Tech Senior
-cv.set_font("Helvetica", "B", 9)
-cv.set_text_color(33, 33, 33)
-cv.cell(cv.page_w, 4.5, "Deloitte  |  Lisbon, Portugal", new_x="LMARGIN", new_y="NEXT")
-cv.set_font("Helvetica", "I", 8)
-cv.set_text_color(100, 100, 100)
-cv.cell(cv.page_w, 4.5, "Tech Senior, AI & Data  |  Sep 2025 - Present", new_x="LMARGIN", new_y="NEXT")
-cv.ln(1)
-
-# TODO: add real impact figures where available (%, volume, scale)
-tech_senior_bullets = [
-    "Built ML models on AWS SageMaker forecasting monthly project expenditures from real-time financial data, improving budget planning accuracy",
-    "Designed a RAG agent (Google ADK, Cloud Spanner, BigQuery) for enterprise-scale intelligent document retrieval and contextual analytics",
-    "Developed AI forecasting agents via Model Context Protocol (MCP), integrated with SAP systems on AWS SageMaker",
-    "Built a Databricks analytics agent delivering personalized KPI reports by email from prompt-based instructions",
-    "Forecast customer payment and receivables behavior across accounts on Azure Databricks, supporting cash flow planning",
-]
-for b in tech_senior_bullets:
-    cv.bullet(b)
-cv.ln(1)
-
-# Deloitte — Tech Consultant
-cv.set_font("Helvetica", "I", 8)
-cv.set_text_color(100, 100, 100)
-cv.cell(cv.page_w, 4.5, "Tech Consultant, AI & Data  |  Dec 2024 - Sep 2025", new_x="LMARGIN", new_y="NEXT")
-cv.ln(0.5)
-
-tech_consultant_bullets = [
-    "Built retail sales forecasting with Temporal Fusion Transformers on Azure Databricks, adding anomaly detection for irregular spend patterns",
-    "Developed NER-based data anonymization on GCP for a public sector tax program, protecting sensitive data while preserving analytical value",
-    "Orchestrated automotive data pipelines with Dagster, automating cross-system flows for reporting and visualization",
-]
-for b in tech_consultant_bullets:
-    cv.bullet(b)
-cv.ln(1.5)
-
-# Le Wagon
-cv.set_font("Helvetica", "B", 9)
-cv.set_text_color(33, 33, 33)
-cv.cell(cv.page_w, 4.5, "Le Wagon  |  Lisbon, Portugal", new_x="LMARGIN", new_y="NEXT")
-cv.set_font("Helvetica", "I", 8)
-cv.set_text_color(100, 100, 100)
-cv.cell(cv.page_w, 4.5, "Data Science Instructor & Batch Manager  |  Jan 2024 - Dec 2024", new_x="LMARGIN", new_y="NEXT")
-cv.ln(1.5)
-
-lewagon_bullets = [
-    "Taught Data Science and Data Analytics across 7 cohorts, guiding end-to-end ML projects from EDA to deployment",
-    "Managed cohort operations, project supervision, and Demo Day presentations",
-]
-for b in lewagon_bullets:
-    cv.bullet(b)
-
-cv.ln(1.5)
-
-# Earlier Career
-cv.set_font("Helvetica", "B", 9)
-cv.set_text_color(33, 33, 33)
-cv.cell(cv.page_w, 4.5, "Earlier Career  (2007 - 2022)", new_x="LMARGIN", new_y="NEXT")
-cv.ln(1)
-cv.set_font("Helvetica", "", 8)
-cv.set_text_color(100, 100, 100)
-cv.multi_cell(cv.page_w, 4.2,
-    "Java Developer @ BNP Paribas (global booking & allocation)  |  "
-    "Lean Six Sigma Black Belt, Sigma4Profit founder  |  "
-    "Operations & Quality Management across industries  |  "
-    "Mechanical Engineering R&D, IST"
-)
+cv_entries = [e for e in career if e.get("cv")]
+for i, entry in enumerate(cv_entries):
+    if i > 0:
+        cv.ln(1.5)
+    cv.set_font("Helvetica", "B", 9)
+    cv.set_text_color(33, 33, 33)
+    cv.cell(cv.page_w, 4.5, entry["cv_heading"], new_x="LMARGIN", new_y="NEXT")
+    cv.ln(1)
+    if entry.get("cv_text"):
+        cv.set_font("Helvetica", "", 8)
+        cv.set_text_color(100, 100, 100)
+        cv.multi_cell(cv.page_w, 4.2, entry["cv_text"])
+    else:
+        for j, role in enumerate(entry.get("roles", [])):
+            if j > 0:
+                cv.ln(1)
+            cv.set_font("Helvetica", "I", 8)
+            cv.set_text_color(100, 100, 100)
+            cv.cell(cv.page_w, 4.5,
+                    f'{role["title"]}  |  {role["dates"]}',
+                    new_x="LMARGIN", new_y="NEXT")
+            cv.ln(1)
+            for b in role.get("bullets", []):
+                cv.bullet(b)
 
 cv.ln(2.5)
 

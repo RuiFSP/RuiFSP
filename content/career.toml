@@ -1,0 +1,77 @@
+# Single source of truth for career content shown on the site
+# (docs/index.html "Career Highlights") and in the CV (scripts/generate_cv.py).
+#
+# Edit this file, then run:
+#   python scripts/sync_content.py            # regenerate the site cards
+#   uv run --with fpdf2 python scripts/generate_cv.py   # regenerate the PDF
+#
+# Each [[entry]] can appear on the site, in the CV, or both:
+#   site = true   renders a career card (needs site_year/site_title/site_desc/site_icon)
+#   cv   = true   renders in the CV Experience section (needs cv_heading and
+#                 either roles or cv_text)
+#
+# Entry order drives both outputs: site cards render in file order, and the
+# CV Experience section renders cv-enabled entries in file order.
+
+# --- Deloitte: current employer (site card + CV, two role periods) ---
+[[entry]]
+site = true
+site_year = "2024 — Present"
+site_title = "Deloitte · AI & Data"
+site_desc = "Tech Consultant → Tech Senior · SageMaker, RAG, Databricks, MCP+SAP"
+site_icon = "assets/sprites/sprite-crystal.svg"
+cv = true
+cv_heading = "Deloitte  |  Lisbon, Portugal"
+# TODO: add real impact figures where available (%, volume, scale)
+roles = [
+  { title = "Tech Senior, AI & Data", dates = "Sep 2025 - Present", bullets = [
+    "Built ML models on AWS SageMaker forecasting monthly project expenditures from real-time financial data, improving budget planning accuracy",
+    "Designed a RAG agent (Google ADK, Cloud Spanner, BigQuery) for enterprise-scale intelligent document retrieval and contextual analytics",
+    "Developed AI forecasting agents via Model Context Protocol (MCP), integrated with SAP systems on AWS SageMaker",
+    "Built a Databricks analytics agent delivering personalized KPI reports by email from prompt-based instructions",
+    "Forecast customer payment and receivables behavior across accounts on Azure Databricks, supporting cash flow planning",
+  ] },
+  { title = "Tech Consultant, AI & Data", dates = "Dec 2024 - Sep 2025", bullets = [
+    "Built retail sales forecasting with Temporal Fusion Transformers on Azure Databricks, adding anomaly detection for irregular spend patterns",
+    "Developed NER-based data anonymization on GCP for a public sector tax program, protecting sensitive data while preserving analytical value",
+    "Orchestrated automotive data pipelines with Dagster, automating cross-system flows for reporting and visualization",
+  ] },
+]
+
+# --- Le Wagon: teaching role (site card + CV) ---
+[[entry]]
+site = true
+site_year = "2024"
+site_title = "Le Wagon · Instructor"
+site_desc = "7 cohorts EDA → deployment, Demo Days"
+site_icon = "assets/sprites/sprite-trophy.svg"
+cv = true
+cv_heading = "Le Wagon  |  Lisbon, Portugal"
+roles = [
+  { title = "Data Science Instructor & Batch Manager", dates = "Jan 2024 - Dec 2024", bullets = [
+    "Taught Data Science and Data Analytics across 7 cohorts, guiding end-to-end ML projects from EDA to deployment",
+    "Managed cohort operations, project supervision, and Demo Day presentations",
+  ] },
+]
+
+# --- LLM Zoomcamp: certification milestone (site card only) ---
+[[entry]]
+site = true
+site_year = "2026 ✅"
+site_title = "LLM Zoomcamp — Completed"
+site_desc = "RAG food & wine guide: Qdrant, GPT-4o, eval"
+site_icon = "assets/sprites/ach-llm.svg"
+
+# --- Availability status card (site card only) ---
+[[entry]]
+site = true
+site_year = "Active"
+site_title = "ML Engineer · Lisbon"
+site_desc = "Open to ML/MLOps roles — see CV below"
+site_icon = "assets/sprites/ach-deployer.svg"
+
+# --- Earlier career: pre-2022 summary (CV only, prose not bullets) ---
+[[entry]]
+cv = true
+cv_heading = "Earlier Career  (2007 - 2022)"
+cv_text = "Java Developer @ BNP Paribas (global booking & allocation)  |  Lean Six Sigma Black Belt, Sigma4Profit founder  |  Operations & Quality Management across industries  |  Mechanical Engineering R&D, IST"

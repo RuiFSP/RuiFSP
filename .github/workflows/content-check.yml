@@ -1,0 +1,34 @@
+name: Content sync check
+
+# content/projects.toml is the single source of truth for the README project
+# table and the site's featured-repo sections. Fail the PR if someone edited a
+# generated region (or forgot to regenerate after editing the TOML).
+
+on:
+  pull_request:
+    paths:
+      - "content/**"
+      - "scripts/sync_content.py"
+      - "README.md"
+      - "docs/index.html"
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "scripts/sync_content.py"
+      - "README.md"
+      - "docs/index.html"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Verify generated content is up to date
+        run: python scripts/sync_content.py --check

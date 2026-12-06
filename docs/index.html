@@ -4,13 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rui Pinto | ML Engineer Lisbon — MLOps, LLMs, Data Platforms</title>
-  <link rel="icon" type="image/png" href="https://github.com/RuiFSP.png" />
+  <!-- size=64: GitHub serves the full-size avatar (156KB) without it; favicon only needs 64px -->
+  <link rel="icon" type="image/png" href="https://github.com/RuiFSP.png?size=64" />
   <link rel="canonical" href="https://ruifsp.github.io/RuiFSP/" />
   <meta name="theme-color" content="#071634" />
 
   <meta name="description" content="Rui Pinto — ML Engineer in Lisbon building production ML systems, MLOps pipelines, and LLM/RAG apps. Deloitte AI & Data, Python, AWS/GCP, FastAPI, MLflow." />
   <meta property="og:title" content="Rui Pinto | ML Engineer — Production ML, MLOps, LLMs" />
+  <!-- projects:og:start -->
   <meta property="og:description" content="Portfolio: 5 production builds (ML, data, LLM, full-stack) with metrics, live GitHub telemetry, CV download, and contact." />
+  <!-- projects:og:end -->
   <meta property="og:image" content="https://github.com/RuiFSP.png" />
   <meta property="og:url" content="https://ruifsp.github.io/RuiFSP/" />
   <meta property="og:type" content="website" />
@@ -22,11 +25,41 @@
   {"@context":"https://schema.org","@type":"Person","name":"Rui Pinto","jobTitle":"Machine Learning Engineer","address":{"@type":"PostalAddress","addressLocality":"Lisbon","addressCountry":"PT"},"url":"https://ruifsp.github.io/RuiFSP/","sameAs":["https://github.com/RuiFSP","https://www.linkedin.com/in/ruifspinto","https://www.kaggle.com/ruifspinto"]}
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
-
   <style>
+    /* Self-hosted fonts (were Google Fonts — no third-party request on load).
+       Subsets and unicode-ranges mirror Google's latin + latin-ext output. */
+    @font-face {
+      font-family: "Press Start 2P";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/press-start-2p-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Press Start 2P";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/press-start-2p-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "VT323";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/vt323-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "VT323";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/vt323-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
     :root {
       --bg-deep: #071634;
       --bg-mid: #10295a;
@@ -129,6 +162,9 @@
       font-size: 13px;
       color: var(--text-main);
       text-decoration: none;
+      /* >= 24x24 CSS px touch target (WCAG 2.5.8) */
+      padding: 6px 4px;
+      margin: -6px -4px;
     }
 
     .brand-dot {
@@ -1556,6 +1592,14 @@
     /* REVEAL */
     .reveal { transition: opacity 0.45s ease, transform 0.45s ease; }
 
+    /* Skip layout/paint of below-fold sections until near the viewport.
+       "auto <length>" remembers the real rendered size after first paint,
+       so scrollbar positions stay stable on repeat scrolls. */
+    #featured-repos, #career, #activity, #save-point {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 640px;
+    }
+
     /* SECTION DIVIDER TEXT */
     .dungeon-section {
       position: relative;
@@ -1851,6 +1895,24 @@
       .loading-title { font-size: 14px; }
       .loading-bar-track { width: 180px; }
     }
+
+    /* === REDUCED MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      /* Decorative layers positioned *by* their animation (no base left/right)
+         would collapse to left:auto once frozen — hide them instead. */
+      .firefly-container,
+      .map-sprite.boat, .map-sprite.boat2,
+      .map-sprite.airship, .map-sprite.airship2, .map-sprite.airship3,
+      .map-cloud, .map-radar::after,
+      .mission-runner,
+      .sky-scene .comet, .sky-scene .comet2 { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1881,7 +1943,7 @@
 
   <main class="hud">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="Go to top">
+      <a class="brand" href="#home">
         <span class="brand-dot" aria-hidden="true"></span>
         RuiFSP Quest Hub
       </a>
@@ -1897,7 +1959,7 @@
         <button class="music-toggle" id="music-toggle" type="button">Play</button>
         <label class="music-volume-label" for="music-volume">Vol</label>
         <input class="music-volume" id="music-volume" type="range" min="0" max="100" value="25" aria-label="Background music volume" />
-        <button class="sfx-toggle on" id="sfx-toggle" type="button" title="Toggle sound effects">SFX</button>
+        <button class="sfx-toggle on" id="sfx-toggle" type="button" title="Toggle sound effects" aria-pressed="true">SFX</button>
       </div>
       <div class="top-clock" id="clock">Session 00:00:00</div>
     </header>
@@ -1909,9 +1971,9 @@
             <div>
               <h1 class="panel-title">Current Mission</h1>
               <div class="class-selector" id="class-selector" aria-label="Class selection">
-                <button class="class-btn" data-class="ds">Data Scientist</button>
-                <button class="class-btn active" data-class="ml">ML Engineer</button>
-                <button class="class-btn" data-class="mlops">MLOps Engineer</button>
+                <button class="class-btn" data-class="ds" aria-pressed="false">Data Scientist</button>
+                <button class="class-btn active" data-class="ml" aria-pressed="true">ML Engineer</button>
+                <button class="class-btn" data-class="mlops" aria-pressed="false">MLOps Engineer</button>
               </div>
               <p class="mission-text" id="mission-text">Building ML/AI products for Business</p>
               <p class="mission-sub" id="mission-sub">From data pipelines to serving.<br />From prototype to production.</p>
@@ -2007,6 +2069,7 @@
             <li><span class="stat-label"><img src="assets/icons/icon-branch.svg" alt="" aria-hidden="true" />Forks</span><span id="stat-forks" aria-live="polite">—</span></li>
             <li><span class="stat-label"><img src="assets/icons/icon-pr.svg" alt="" aria-hidden="true" />Pull Requests</span><span id="stat-prs" aria-live="polite">—</span></li>
             <li><span class="stat-label"><img src="assets/icons/icon-issue.svg" alt="" aria-hidden="true" />Issues</span><span id="stat-issues" aria-live="polite">—</span></li>
+            <li><span class="stat-label"><img src="assets/icons/icon-sword.svg" alt="" aria-hidden="true" />Last active</span><span id="stat-active" aria-live="polite">—</span></li>
           </ul>
 
           <div>
@@ -2118,6 +2181,7 @@
       <section class="panel reveal dungeon-section" id="featured-repos">
         <div class="dungeon-label"><span>Arsenal — Featured Repositories</span></div>
         <div class="repo-grid" id="featured-grid">
+          <!-- projects:cards:start -->
           <a class="repo-card" href="https://github.com/RuiFSP/accountable" target="_blank" rel="noopener noreferrer">
             <h3>accountable</h3>
             <p>Sales CRM for a small team — FastAPI, React 19, Supabase Auth, drag-and-drop pipeline board.</p>
@@ -2148,12 +2212,14 @@
             <p class="repo-result">Result: reproducible Kedro pipeline + interactive Dash dashboard</p>
             <p class="repo-meta"><span class="repo-stars">—</span><span class="repo-lang">Python</span></p>
           </a>
+          <!-- projects:cards:end -->
         </div>
       </section>
 
       <section class="panel reveal dungeon-section" id="career">
         <div class="dungeon-label"><span>Career Highlights</span></div>
         <div class="career-strip">
+          <!-- career:cards:start -->
           <div class="career-card">
             <p class="career-year">2024 — Present</p>
             <img class="career-icon" src="assets/sprites/sprite-crystal.svg" alt="" />
@@ -2178,6 +2244,7 @@
             <p class="career-title">ML Engineer · Lisbon</p>
             <p class="career-desc">Open to ML/MLOps roles — see CV below</p>
           </div>
+          <!-- career:cards:end -->
         </div>
       </section>
 
@@ -2199,7 +2266,7 @@
             <button class="search-chip" type="button" data-chip="cloud">Cloud</button>
           </div>
           <p class="search-help" id="repo-search-help">Type repo name, description, or language.</p>
-          <button class="side-quests-toggle" id="side-quests-toggle" type="button">&#x1F4DA; Show Side Quests</button>
+          <button class="side-quests-toggle" id="side-quests-toggle" type="button" aria-expanded="false" aria-controls="side-quests-content">&#x1F4DA; Show Side Quests</button>
           <div class="collapsible-content collapsed" id="side-quests-content">
             <ul class="side-quest-list" id="side-quest-list">
               <li class="side-quest-item"><span>Loading side quests...</span><span class="side-quest-status">---</span></li>
@@ -2250,6 +2317,8 @@
   <script>
     (function () {
       var start = Date.now();
+      var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function prefersReducedMotion() { return reduceMotionQuery.matches; }
       var clock = document.getElementById("clock");
       var typing = document.getElementById("typing");
       var lines = [
@@ -2336,6 +2405,7 @@
           sfxEnabled = !sfxEnabled;
           sfxToggle.classList.toggle("on", sfxEnabled);
           sfxToggle.textContent = sfxEnabled ? "SFX" : "Mute";
+          sfxToggle.setAttribute("aria-pressed", String(sfxEnabled));
           if (sfxEnabled) playSfx("click");
         });
       }
@@ -2455,7 +2525,9 @@
         currentClass = cls;
         localStorage.setItem("quest-class", cls);
         classButtons.forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-class") === cls);
+          var isActive = btn.getAttribute("data-class") === cls;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
         });
         missionText.textContent = data.mission;
         missionSub.innerHTML = data.sub;
@@ -2485,6 +2557,7 @@
       // === REPOS ===
       // Curated outcome-driven blurbs — kept even after live GitHub hydration
       // so the static HTML story (metrics, stack) is never overwritten by API descriptions.
+      // projects:meta:start
       var FEATURED_META = {
         "accountable": "Sales CRM for a small team — FastAPI, React 19, Supabase Auth, drag-and-drop pipeline board.",
         "llmzoomcamp-2026-final-project": "Portuguese food & wine RAG guide — Qdrant, GPT-4o, eval harness, Docker Compose.",
@@ -2499,6 +2572,7 @@
         "mlops-2025-final_project": "Result: 61.8% accuracy, tracked in MLflow, live Grafana dashboards",
         "kedro-bike-demand-pipeline": "Result: reproducible Kedro pipeline + interactive Dash dashboard"
       };
+      // projects:meta:end
       var PINNED_FEATURED = Object.keys(FEATURED_META);
 
       function renderFeaturedRepos(repos) {
@@ -2661,7 +2735,7 @@
           applyRepoSearch();
           playSfx("click");
           var target = document.getElementById("activity");
-          if (target) target.scrollIntoView({ behavior: "smooth" });
+          if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
         });
       });
 
@@ -2757,6 +2831,7 @@
       if (sideQuestsToggle) {
         sideQuestsToggle.addEventListener("click", function () {
           sideQuestsVisible = !sideQuestsVisible;
+          sideQuestsToggle.setAttribute("aria-expanded", String(sideQuestsVisible));
           if (sideQuestsVisible) {
             sideQuestsContent.className = "collapsible-content expanded";
             sideQuestsToggle.textContent = "\u{1F4DA} Hide Side Quests";
@@ -2884,6 +2959,7 @@
         var forksEl = document.getElementById("stat-forks");
         var prsEl = document.getElementById("stat-prs");
         var issuesEl = document.getElementById("stat-issues");
+        var activeEl = document.getElementById("stat-active");
         var expText = document.getElementById("exp-text");
         var expBar = document.getElementById("exp-bar");
         var userUrl = "https://api.github.com/users/" + githubUser;
@@ -2936,6 +3012,17 @@
           featuredReposCache = featured.slice();
           var totalStars = ownRepos.reduce(function (acc, repo) { return acc + (repo.stargazers_count || 0); }, 0);
           var totalForks = ownRepos.reduce(function (acc, repo) { return acc + (repo.forks_count || 0); }, 0);
+
+          // Most recent push across own (non-fork) repos — real activity signal.
+          var lastPushedAt = ownRepos.reduce(function (acc, repo) {
+            var t = repo.pushed_at ? new Date(repo.pushed_at).getTime() : 0;
+            return t > acc ? t : acc;
+          }, 0);
+          if (activeEl) {
+            activeEl.textContent = lastPushedAt
+              ? formatRelativeTime(new Date(lastPushedAt).toISOString())
+              : "—";
+          }
 
           starsEl.textContent = formatCount(totalStars);
           forksEl.textContent = formatCount(totalForks);
@@ -3006,6 +3093,11 @@
 
       // === TYPING ===
       function typeLine(text) {
+        if (prefersReducedMotion()) {
+          // No character-by-character animation: show the line whole.
+          typing.textContent = text;
+          return;
+        }
         var i = 0;
         typing.innerHTML = "<span class=\"cursor\"></span>";
         var timer = setInterval(function () {

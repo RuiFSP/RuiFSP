@@ -1,0 +1,13 @@
+# Test/tooling artifacts
+.playwright-mcp/
+.lighthouseci/
+__pycache__/
+*.pyc
+# Chrome/Lighthouse temp profiles (WSL env quirk: Windows LOCALAPPDATA
+# leaks in and becomes a literal directory name in cwd)
+C:*
+
+# Editor/OS
+.DS_Store
+.vscode/
+.idea/
