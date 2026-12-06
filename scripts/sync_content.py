@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Render project sections in README.md and docs/index.html from content/projects.toml.
+"""Render project and career sections in README.md and docs/index.html
+from content/projects.toml and content/career.toml.
 
-Single source of truth: content/projects.toml (edit that file, not the outputs).
+Single source of truth: the content/*.toml files (edit those, not the outputs).
 
 Usage:
     python scripts/sync_content.py          # rewrite the marked regions in place
@@ -33,6 +34,10 @@ META_START = "// projects:meta:start"
 META_END = "// projects:meta:end"
 OG_START = "<!-- projects:og:start -->"
 OG_END = "<!-- projects:og:end -->"
+CAREER_START = "<!-- career:cards:start -->"
+CAREER_END = "<!-- career:cards:end -->"
+
+CAREER_CONTENT = ROOT / "content" / "career.toml"
 
 DEFAULT_REPO_URL = "https://github.com/RuiFSP/{name}"
 
@@ -43,7 +48,6 @@ def load_projects():
     projects = data.get("project", [])
     if not projects:
         sys.exit(f"error: no [[project]] entries in {CONTENT}")
-
     seen = set()
     for p in projects:
         name = p.get("name")
@@ -61,6 +65,29 @@ def load_projects():
                 if not p.get(field):
                     sys.exit(f"error: {name}: featured = true requires {field}")
     return projects
+
+
+def load_career():
+    """Load career entries; validates that each surface has its required fields."""
+    with open(CAREER_CONTENT, "rb") as f:
+        data = tomllib.load(f)
+    entries = data.get("entry", [])
+    if not entries:
+        sys.exit(f"error: no [[entry]] entries in {CAREER_CONTENT}")
+    for i, e in enumerate(entries, 1):
+        label = e.get("site_title") or e.get("cv_heading") or f"entry #{i}"
+        if e.get("site"):
+            for field in ("site_year", "site_title", "site_desc", "site_icon"):
+                if not e.get(field):
+                    sys.exit(f"error: career {label}: site = true requires {field}")
+        if e.get("cv"):
+            if not e.get("cv_heading"):
+                sys.exit(f"error: career {label}: cv = true requires cv_heading")
+            if not e.get("roles") and not e.get("cv_text"):
+                sys.exit(f"error: career {label}: cv = true requires roles or cv_text")
+        if not e.get("site") and not e.get("cv"):
+            sys.exit(f"error: career {label}: entry is used nowhere (set site and/or cv)")
+    return entries
 
 
 def repo_url(p):
@@ -141,6 +168,26 @@ def render_og_description(projects):
     )
 
 
+def render_career_cards(entries):
+    cards = []
+    for e in entries:
+        if not e.get("site"):
+            continue
+        year = html.escape(str(e["site_year"]), quote=False)
+        title = html.escape(e["site_title"], quote=False)
+        desc = html.escape(e["site_desc"], quote=False)
+        icon = html.escape(e["site_icon"], quote=True)
+        cards.append(
+            '          <div class="career-card">\n'
+            f'            <p class="career-year">{year}</p>\n'
+            f'            <img class="career-icon" src="{icon}" alt="" />\n'
+            f'            <p class="career-title">{title}</p>\n'
+            f'            <p class="career-desc">{desc}</p>\n'
+            "          </div>"
+        )
+    return "\n".join(cards)
+
+
 # --- region replacement ------------------------------------------------------
 
 def replace_region(text, start, end, body, label):
@@ -165,7 +212,7 @@ def replace_region(text, start, end, body, label):
     )
 
 
-def build_outputs(projects):
+def build_outputs(projects, career_entries):
     """Return {path: new_content} for every file we manage."""
     outputs = {}
 
@@ -184,6 +231,10 @@ def build_outputs(projects):
     site = replace_region(
         site, OG_START, OG_END, render_og_description(projects), "og:description"
     )
+    site = replace_region(
+        site, CAREER_START, CAREER_END, render_career_cards(career_entries),
+        "site career cards",
+    )
     outputs[SITE] = site
     return outputs
 
@@ -195,7 +246,8 @@ def main():
     args = ap.parse_args()
 
     projects = load_projects()
-    outputs = build_outputs(projects)
+    career_entries = load_career()
+    outputs = build_outputs(projects, career_entries)
 
     stale = []
     for path, new in outputs.items():
