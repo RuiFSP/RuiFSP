@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rui Pinto | ML Engineer Lisbon — MLOps, LLMs, Data Platforms</title>
-  <link rel="icon" type="image/png" href="https://github.com/RuiFSP.png" />
+  <!-- size=64: GitHub serves the full-size avatar (156KB) without it; favicon only needs 64px -->
+  <link rel="icon" type="image/png" href="https://github.com/RuiFSP.png?size=64" />
   <link rel="canonical" href="https://ruifsp.github.io/RuiFSP/" />
   <meta name="theme-color" content="#071634" />
 
@@ -161,6 +162,9 @@
       font-size: 13px;
       color: var(--text-main);
       text-decoration: none;
+      /* >= 24x24 CSS px touch target (WCAG 2.5.8) */
+      padding: 6px 4px;
+      margin: -6px -4px;
     }
 
     .brand-dot {
@@ -1939,7 +1943,7 @@
 
   <main class="hud">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="Go to top">
+      <a class="brand" href="#home">
         <span class="brand-dot" aria-hidden="true"></span>
         RuiFSP Quest Hub
       </a>

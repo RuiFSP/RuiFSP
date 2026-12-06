@@ -1,0 +1,41 @@
+name: CI guards
+
+# Three cheap guards that catch the recurring failure modes of this repo:
+#   1. generated content drift (projects.toml vs README/site)
+#   2. stale checked-in CV PDF (generate_cv.py was run but not committed,
+#      or the PDF was hand-edited)
+#   3. perf budget breaches (page weight, third-party requests)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check generated content is in sync
+        run: python scripts/sync_content.py --check
+
+      - name: Check perf budget
+        run: python scripts/perf_budget.py
+
+      - name: Check CV PDF is up to date
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet fpdf2
+          python scripts/generate_cv.py
+          if ! git diff --exit-code -- docs/Rui_Pinto_ML_Engineer_CV.pdf; then
+            echo "::error::docs/Rui_Pinto_ML_Engineer_CV.pdf is stale. Run: uv run --with fpdf2 python scripts/generate_cv.py"
+            exit 1
+          fi
+          echo "CV PDF matches generate_cv.py output."

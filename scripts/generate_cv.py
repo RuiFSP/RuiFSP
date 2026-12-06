@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generate an ATS-optimized one-page ML Engineer CV as PDF."""
 
+from datetime import datetime
+
 from fpdf import FPDF
 import os
 
@@ -10,6 +12,8 @@ OUTPUT = os.path.join(os.path.dirname(__file__), "..", "docs", "Rui_Pinto_ML_Eng
 class CV(FPDF):
     def __init__(self):
         super().__init__("P", "mm", "A4")
+        # Pin metadata so regeneration is byte-identical (CI diff check).
+        self.set_creation_date(datetime(2026, 1, 1, 0, 0, 0))
         self.set_auto_page_break(auto=True, margin=10)
         self.add_page()
         self.l_margin = 15
