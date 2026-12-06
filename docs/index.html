@@ -24,11 +24,41 @@
   {"@context":"https://schema.org","@type":"Person","name":"Rui Pinto","jobTitle":"Machine Learning Engineer","address":{"@type":"PostalAddress","addressLocality":"Lisbon","addressCountry":"PT"},"url":"https://ruifsp.github.io/RuiFSP/","sameAs":["https://github.com/RuiFSP","https://www.linkedin.com/in/ruifspinto","https://www.kaggle.com/ruifspinto"]}
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
-
   <style>
+    /* Self-hosted fonts (were Google Fonts — no third-party request on load).
+       Subsets and unicode-ranges mirror Google's latin + latin-ext output. */
+    @font-face {
+      font-family: "Press Start 2P";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/press-start-2p-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Press Start 2P";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/press-start-2p-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "VT323";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/vt323-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "VT323";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/vt323-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
     :root {
       --bg-deep: #071634;
       --bg-mid: #10295a;
@@ -1557,6 +1587,14 @@
 
     /* REVEAL */
     .reveal { transition: opacity 0.45s ease, transform 0.45s ease; }
+
+    /* Skip layout/paint of below-fold sections until near the viewport.
+       "auto <length>" remembers the real rendered size after first paint,
+       so scrollbar positions stay stable on repeat scrolls. */
+    #featured-repos, #career, #activity, #save-point {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 640px;
+    }
 
     /* SECTION DIVIDER TEXT */
     .dungeon-section {
