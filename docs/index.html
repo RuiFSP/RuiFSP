@@ -3068,17 +3068,38 @@
         if (issues) issuesEl.textContent = formatCount(issues.total_count || 0);
       }
 
+      function mapActivityEvents(events) {
+        return events.map(function (event) {
+          var text = eventToLine(event);
+          if (!text) return null;
+          return { text: text, time: formatRelativeTime(event.created_at), createdAt: event.created_at };
+        }).filter(Boolean).slice(0, 4);
+      }
+
       async function hydrateRecentActivity() {
         var cacheKey = "quest-activity-cache-v1";
         var eventsUrl = "https://api.github.com/users/" + githubUser + "/events/public?per_page=30";
 
+        // 1. Nightly snapshot first (same strategy as the stats above):
+        //    fresh browsers — CI runners, corporate NAT — are often
+        //    rate-limited by the unauthenticated events API, and Chrome
+        //    logs the 403 as a console error even when we catch it
+        //    (that console error alone failed Lighthouse best-practices).
+        try {
+          var snapshot = await loadCachedStats();
+          if (snapshot && Array.isArray(snapshot.events) && snapshot.events.length) {
+            var snapMapped = mapActivityEvents(snapshot.events);
+            if (snapMapped.length) {
+              renderActivity(snapMapped, "nightly snapshot");
+              return;
+            }
+          }
+        } catch (snapErr) { /* fall through to live sync */ }
+
+        // 2. Live API — only when the snapshot is missing or empty.
         try {
           var events = await fetchJson(eventsUrl);
-          var mapped = events.map(function (event) {
-            var text = eventToLine(event);
-            if (!text) return null;
-            return { text: text, time: formatRelativeTime(event.created_at), createdAt: event.created_at };
-          }).filter(Boolean).slice(0, 4);
+          var mapped = mapActivityEvents(events);
 
           if (mapped.length) {
             renderActivity(mapped, "live sync");
@@ -3089,6 +3110,7 @@
           console.warn("Recent activity live sync failed.", err);
         }
 
+        // 3. Last resort: whatever a previous visit cached locally.
         try {
           var rawCache = localStorage.getItem(cacheKey);
           if (!rawCache) return;

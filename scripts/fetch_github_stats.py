@@ -50,6 +50,25 @@ def main():
     issues = try_get(f"https://api.github.com/search/issues?q=type:issue+author:{USER}",
                      {"total_count": 0}, "issue search")
 
+    # Recent events for the site's activity feed. The site prefers this
+    # snapshot over the live events API so fresh browsers (CI runners,
+    # corporate NAT) never hit the unauthenticated rate limit — Chrome
+    # logs the 403 as a console error even when JS catches it.
+    events = try_get(f"https://api.github.com/users/{USER}/events/public?per_page=8",
+                     None, "events feed")
+    if events is None:
+        # Failed: keep the previous snapshot's events instead of emptying
+        # the feed (same policy as the rest of the snapshot).
+        events = []
+        if os.path.exists(OUT):
+            try:
+                with open(OUT, encoding="utf-8") as f:
+                    events = json.load(f).get("events", []) or []
+                print(f"events fetch failed; kept {len(events)} previous events")
+            except Exception as e:
+                print(f"warning: could not reuse previous events ({e})")
+    events = events[:6]
+
     slim_repos = [{
         "name": r.get("name"),
         "html_url": r.get("html_url"),
@@ -67,6 +86,7 @@ def main():
         "repos": slim_repos,
         "prs_total": prs.get("total_count", 0),
         "issues_total": issues.get("total_count", 0),
+        "events": events,
     }
     # Note: no timestamp field on purpose. update-stats.yml only opens a PR
     # when docs/data.json actually changes; a fetched_at that ticks every run

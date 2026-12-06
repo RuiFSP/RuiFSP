@@ -254,10 +254,319 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-06T14:50:19Z",
-      "size": 7099
+      "pushed_at": "2026-12-06T15:18:12Z",
+      "size": 8135
     }
   ],
   "prs_total": 148,
-  "issues_total": 9
+  "issues_total": 9,
+  "events": [
+    {
+      "id": "29328635619",
+      "type": "PushEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1335668507,
+        "name": "RuiFSP/garmin_mcp",
+        "url": "https://api.github.com/repos/RuiFSP/garmin_mcp"
+      },
+      "payload": {
+        "repository_id": 1335668507,
+        "push_id": 53386973910,
+        "ref": "refs/heads/main",
+        "head": "a2ca5fcac34524b83814fe2fcf3d479f8a75983f",
+        "before": "cfc5d799ab0f165e837f1188a1d093c65838aaf7"
+      },
+      "public": true,
+      "created_at": "2026-12-06T10:37:02Z"
+    },
+    {
+      "id": "29302577178",
+      "type": "PushEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1457735927,
+        "name": "RuiFSP/accountable",
+        "url": "https://api.github.com/repos/RuiFSP/accountable"
+      },
+      "payload": {
+        "repository_id": 1457735927,
+        "push_id": 53195633228,
+        "ref": "refs/heads/main",
+        "head": "3476eeb82fadc35022898c5f0019e4c87977391e",
+        "before": "c9e42032a62f20af0122755082b3a94b4e237b22"
+      },
+      "public": true,
+      "created_at": "2026-12-04T19:42:34Z"
+    },
+    {
+      "id": "29300039483",
+      "type": "PushEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1457735927,
+        "name": "RuiFSP/accountable",
+        "url": "https://api.github.com/repos/RuiFSP/accountable"
+      },
+      "payload": {
+        "repository_id": 1457735927,
+        "push_id": 53192750149,
+        "ref": "refs/heads/main",
+        "head": "9cb5808a92b154969f8a848450013f3c8d100098",
+        "before": "933091c210444cbe3b82a38d4d6d8b555b3206c3"
+      },
+      "public": true,
+      "created_at": "2026-12-04T19:17:52Z"
+    },
+    {
+      "id": "22394611722",
+      "type": "IssueCommentEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1361972810,
+        "name": "ed-donner/accountable",
+        "url": "https://api.github.com/repos/ed-donner/accountable"
+      },
+      "payload": {
+        "action": "created",
+        "issue": {
+          "url": "https://api.github.com/repos/ed-donner/accountable/issues/39",
+          "repository_url": "https://api.github.com/repos/ed-donner/accountable",
+          "labels_url": "https://api.github.com/repos/ed-donner/accountable/issues/39/labels{/name}",
+          "comments_url": "https://api.github.com/repos/ed-donner/accountable/issues/39/comments",
+          "events_url": "https://api.github.com/repos/ed-donner/accountable/issues/39/events",
+          "html_url": "https://github.com/ed-donner/accountable/pull/39",
+          "id": 6799977684,
+          "node_id": "PR_kwDOUS4OSs8AAAABUPSoTg",
+          "number": 39,
+          "title": "Share the Week 2 Day 5 documents",
+          "user": {
+            "login": "RuiFSP",
+            "id": 32645151,
+            "node_id": "MDQ6VXNlcjMyNjQ1MTUx",
+            "avatar_url": "https://avatars.githubusercontent.com/u/32645151?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/RuiFSP",
+            "html_url": "https://github.com/RuiFSP",
+            "followers_url": "https://api.github.com/users/RuiFSP/followers",
+            "following_url": "https://api.github.com/users/RuiFSP/following{/other_user}",
+            "gists_url": "https://api.github.com/users/RuiFSP/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/RuiFSP/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/RuiFSP/subscriptions",
+            "organizations_url": "https://api.github.com/users/RuiFSP/orgs",
+            "repos_url": "https://api.github.com/users/RuiFSP/repos",
+            "events_url": "https://api.github.com/users/RuiFSP/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/RuiFSP/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "labels": [],
+          "state": "closed",
+          "locked": false,
+          "assignees": [],
+          "milestone": null,
+          "comments": 2,
+          "created_at": "2026-12-04T19:41:34Z",
+          "updated_at": "2026-12-05T19:55:31Z",
+          "closed_at": "2026-12-05T19:45:12Z",
+          "assignee": null,
+          "issue_field_values": [],
+          "type": null,
+          "active_lock_reason": null,
+          "draft": false,
+          "pull_request": {
+            "url": "https://api.github.com/repos/ed-donner/accountable/pulls/39",
+            "html_url": "https://github.com/ed-donner/accountable/pull/39",
+            "diff_url": "https://github.com/ed-donner/accountable/pull/39.diff",
+            "patch_url": "https://github.com/ed-donner/accountable/pull/39.patch",
+            "merged_at": "2026-12-05T19:45:12Z"
+          },
+          "body": "The capstone's documents: the Copilot's intent, its area spec, the plan with its proof list, and the second agent's review (three Important findings and four nits), with a short README on how it was built through the day 4 factory \u2014 and the bug only the real-key walk could find.",
+          "reactions": {
+            "url": "https://api.github.com/repos/ed-donner/accountable/issues/39/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "timeline_url": "https://api.github.com/repos/ed-donner/accountable/issues/39/timeline",
+          "performed_via_github_app": null,
+          "state_reason": null
+        },
+        "comment": {
+          "url": "https://api.github.com/repos/ed-donner/accountable/issues/comments/7444383945",
+          "html_url": "https://github.com/ed-donner/accountable/pull/39#issuecomment-7444383945",
+          "issue_url": "https://api.github.com/repos/ed-donner/accountable/issues/39",
+          "id": 7444383945,
+          "node_id": "IC_kwDOUS4OSs8AAAABu7hIyQ",
+          "user": {
+            "login": "RuiFSP",
+            "id": 32645151,
+            "node_id": "MDQ6VXNlcjMyNjQ1MTUx",
+            "avatar_url": "https://avatars.githubusercontent.com/u/32645151?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/RuiFSP",
+            "html_url": "https://github.com/RuiFSP",
+            "followers_url": "https://api.github.com/users/RuiFSP/followers",
+            "following_url": "https://api.github.com/users/RuiFSP/following{/other_user}",
+            "gists_url": "https://api.github.com/users/RuiFSP/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/RuiFSP/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/RuiFSP/subscriptions",
+            "organizations_url": "https://api.github.com/users/RuiFSP/orgs",
+            "repos_url": "https://api.github.com/users/RuiFSP/repos",
+            "events_url": "https://api.github.com/users/RuiFSP/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/RuiFSP/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "created_at": "2026-12-05T19:55:31Z",
+          "updated_at": "2026-12-05T19:55:31Z",
+          "body": "It was great. I had tons of fun adapting it and creating a version with OpenCode \ud83d\ude00",
+          "reactions": {
+            "url": "https://api.github.com/repos/ed-donner/accountable/issues/comments/7444383945/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "performed_via_github_app": null,
+          "minimized": null
+        }
+      },
+      "public": true,
+      "created_at": "2026-12-05T19:55:31Z"
+    },
+    {
+      "id": "22394055719",
+      "type": "PullRequestEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1361972810,
+        "name": "ed-donner/accountable",
+        "url": "https://api.github.com/repos/ed-donner/accountable"
+      },
+      "payload": {
+        "action": "merged",
+        "number": 39,
+        "pull_request": {
+          "url": "https://api.github.com/repos/ed-donner/accountable/pulls/39",
+          "id": 5653178446,
+          "number": 39,
+          "head": {
+            "ref": "share-week2-day5",
+            "sha": "3850bbb4e6760c906e4cbd361186564b6690e0bc",
+            "repo": {
+              "id": 1457735927,
+              "url": "https://api.github.com/repos/RuiFSP/accountable",
+              "name": "accountable"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "75e4482ca4adb97f08a846713e074d9b070e9feb",
+            "repo": {
+              "id": 1361972810,
+              "url": "https://api.github.com/repos/ed-donner/accountable",
+              "name": "accountable"
+            }
+          }
+        }
+      },
+      "public": true,
+      "created_at": "2026-12-05T19:45:12Z"
+    },
+    {
+      "id": "22393990887",
+      "type": "PullRequestEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1361972810,
+        "name": "ed-donner/accountable",
+        "url": "https://api.github.com/repos/ed-donner/accountable"
+      },
+      "payload": {
+        "action": "merged",
+        "number": 33,
+        "pull_request": {
+          "url": "https://api.github.com/repos/ed-donner/accountable/pulls/33",
+          "id": 5554286905,
+          "number": 33,
+          "head": {
+            "ref": "share-week2-day4",
+            "sha": "ff757725db973b844676a4e2f9860c72daff5f33",
+            "repo": {
+              "id": 1457735927,
+              "url": "https://api.github.com/repos/RuiFSP/accountable",
+              "name": "accountable"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "75e4482ca4adb97f08a846713e074d9b070e9feb",
+            "repo": {
+              "id": 1361972810,
+              "url": "https://api.github.com/repos/ed-donner/accountable",
+              "name": "accountable"
+            }
+          }
+        }
+      },
+      "public": true,
+      "created_at": "2026-12-05T19:43:58Z"
+    }
+  ]
 }

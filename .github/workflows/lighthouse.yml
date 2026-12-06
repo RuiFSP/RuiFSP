@@ -5,12 +5,13 @@ name: Lighthouse CI
 #   accessibility 1.00 / best-practices 1.00 / seo 1.00, CLS <= 0.1
 #   (actual ~0.013 after self-hosted font preloads killed the swap reflow)
 #
-# performance is asserted at 0.5, not the ~0.97 a fast machine scores:
-# the GitHub runner is a shared 2-vCPU box and Lighthouse's simulated
-# throttling still scales the *observed* trace, so CI TBT ran ~25x worse
-# than locally (1550ms vs 60ms, perf 0.58 vs 0.83 pre-fix). 0.5 is a
-# catastrophe floor; hard size limits live in scripts/perf_budget.py.
-# Tighten once post-fix CI numbers are observed.
+# performance is asserted at 0.6: post-fix CI observed 0.72 (the 0.58 ->
+# 0.72 jump came from CLS 0.30 -> 0.006, not TBT). The runner is a shared
+# 2-vCPU box and Lighthouse's simulated throttling still scales the
+# *observed* trace, so CI TBT runs ~25x worse than locally (1670ms vs
+# 150ms) — TBT is at the scoring floor, so remaining variance comes from
+# FCP/SI and 0.6 keeps comfortable margin. Hard size limits live in
+# scripts/perf_budget.py.
 
 on:
   pull_request:
