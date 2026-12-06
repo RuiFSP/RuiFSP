@@ -10,7 +10,9 @@
 
   <meta name="description" content="Rui Pinto — ML Engineer in Lisbon building production ML systems, MLOps pipelines, and LLM/RAG apps. Deloitte AI & Data, Python, AWS/GCP, FastAPI, MLflow." />
   <meta property="og:title" content="Rui Pinto | ML Engineer — Production ML, MLOps, LLMs" />
+  <!-- projects:og:start -->
   <meta property="og:description" content="Portfolio: 5 production builds (ML, data, LLM, full-stack) with metrics, live GitHub telemetry, CV download, and contact." />
+  <!-- projects:og:end -->
   <meta property="og:image" content="https://github.com/RuiFSP.png" />
   <meta property="og:url" content="https://ruifsp.github.io/RuiFSP/" />
   <meta property="og:type" content="website" />
@@ -2118,6 +2120,7 @@
       <section class="panel reveal dungeon-section" id="featured-repos">
         <div class="dungeon-label"><span>Arsenal — Featured Repositories</span></div>
         <div class="repo-grid" id="featured-grid">
+          <!-- projects:cards:start -->
           <a class="repo-card" href="https://github.com/RuiFSP/accountable" target="_blank" rel="noopener noreferrer">
             <h3>accountable</h3>
             <p>Sales CRM for a small team — FastAPI, React 19, Supabase Auth, drag-and-drop pipeline board.</p>
@@ -2148,6 +2151,7 @@
             <p class="repo-result">Result: reproducible Kedro pipeline + interactive Dash dashboard</p>
             <p class="repo-meta"><span class="repo-stars">—</span><span class="repo-lang">Python</span></p>
           </a>
+          <!-- projects:cards:end -->
         </div>
       </section>
 
@@ -2485,6 +2489,7 @@
       // === REPOS ===
       // Curated outcome-driven blurbs — kept even after live GitHub hydration
       // so the static HTML story (metrics, stack) is never overwritten by API descriptions.
+      // projects:meta:start
       var FEATURED_META = {
         "accountable": "Sales CRM for a small team — FastAPI, React 19, Supabase Auth, drag-and-drop pipeline board.",
         "llmzoomcamp-2026-final-project": "Portuguese food & wine RAG guide — Qdrant, GPT-4o, eval harness, Docker Compose.",
@@ -2499,6 +2504,7 @@
         "mlops-2025-final_project": "Result: 61.8% accuracy, tracked in MLflow, live Grafana dashboards",
         "kedro-bike-demand-pipeline": "Result: reproducible Kedro pipeline + interactive Dash dashboard"
       };
+      // projects:meta:end
       var PINNED_FEATURED = Object.keys(FEATURED_META);
 
       function renderFeaturedRepos(repos) {
