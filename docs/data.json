@@ -100,8 +100,8 @@
       "forks_count": 0,
       "language": "Python",
       "fork": true,
-      "pushed_at": "2026-09-28T06:52:34Z",
-      "size": 1038
+      "pushed_at": "2026-12-06T10:37:01Z",
+      "size": 1008
     },
     {
       "name": "kedro-bike-demand-pipeline",
@@ -254,8 +254,8 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-03T04:31:16Z",
-      "size": 7098
+      "pushed_at": "2026-12-05T13:57:04Z",
+      "size": 7099
     }
   ],
   "prs_total": 148,
