@@ -64,6 +64,13 @@ def load_projects():
             for field in ("site_description", "result", "language"):
                 if not p.get(field):
                     sys.exit(f"error: {name}: featured = true requires {field}")
+        if p.get("cv"):
+            for field in ("cv_title", "cv_stack"):
+                if not p.get(field):
+                    sys.exit(
+                        f"error: {name}: cv = true requires {field} "
+                        "(repo slugs read poorly on a CV — set it explicitly)"
+                    )
     return projects
 
 

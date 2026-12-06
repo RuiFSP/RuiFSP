@@ -17,6 +17,10 @@
 #   site_description Site card blurb shown before JS hydration (featured only).
 #   result           Site card "Result:" line (featured only).
 #   language         Site card language badge (featured only).
+#   cv               Include in the CV Featured Projects section (default false).
+#   cv_title         ATS-friendly CV title (required when cv = true; repo slugs
+#                    read poorly on a CV).
+#   cv_stack         CV stack line (required when cv = true).
 
 [[project]]
 name = "accountable"
@@ -30,6 +34,9 @@ language = "TypeScript"
 
 [[project]]
 name = "llmzoomcamp-2026-final-project"
+cv = true
+cv_title = "LLM RAG Pipeline (Portuguese Food & Wine Guide)"
+cv_stack = "Qdrant, Flask, PostgreSQL, Grafana, GPT-4o, Docker Compose"
 readme = true
 featured = true
 description = "Portuguese food & wine RAG guide — eval harness, Docker Compose"
@@ -40,6 +47,9 @@ language = "Python"
 
 [[project]]
 name = "dezoomcamp-2026-final-project"
+cv = true
+cv_title = "Data Engineering Platform (GitHub Analytics)"
+cv_stack = "Terraform, GCS, BigQuery, Bruin, Streamlit, Cloud Run, CI/CD"
 readme = true
 featured = true
 description = "Batch data platform from ingestion to dashboard using cloud-native orchestration"
@@ -50,6 +60,9 @@ language = "Python"
 
 [[project]]
 name = "mlops-2025-final_project"
+cv = true
+cv_title = "MLOps Pipeline (Premier League Prediction, 61.8% accuracy)"
+cv_stack = "FastAPI, MLflow, Prefect, PostgreSQL, Grafana, Docker, GitHub Actions"
 title = "mlops-2025-final-project"
 readme = true
 featured = true
@@ -61,6 +74,9 @@ language = "Python"
 
 [[project]]
 name = "kedro-bike-demand-pipeline"
+cv = true
+cv_title = "Bike Demand Forecasting (Next-Hour, Kedro)"
+cv_stack = "Kedro, CatBoost, Dash, Docker"
 readme = true
 featured = true
 description = "Production-style ML pipeline forecasting next-hour bike demand — Kedro orchestration, CatBoost, live Dash dashboard, fully Dockerised"

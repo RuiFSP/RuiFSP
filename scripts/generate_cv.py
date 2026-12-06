@@ -8,12 +8,19 @@ import os
 import tomllib
 
 CAREER_TOML = os.path.join(os.path.dirname(__file__), "..", "content", "career.toml")
+PROJECTS_TOML = os.path.join(os.path.dirname(__file__), "..", "content", "projects.toml")
 
 
 def load_career():
     """Read the shared career content (also used by scripts/sync_content.py)."""
     with open(CAREER_TOML, "rb") as f:
         return tomllib.load(f).get("entry", [])
+
+
+def load_projects():
+    """Read the shared project content (also used by scripts/sync_content.py)."""
+    with open(PROJECTS_TOML, "rb") as f:
+        return tomllib.load(f).get("project", [])
 
 OUTPUT = os.path.join(os.path.dirname(__file__), "..", "docs", "Rui_Pinto_ML_Engineer_CV.pdf")
 
@@ -104,10 +111,13 @@ cv.ln(2)
 cv.section_title("Core Competencies")
 
 competencies = [
-    "ML Engineering: Python, scikit-learn, XGBoost, TensorFlow, PyTorch, FastAPI, Streamlit",
+    # TFT: listed as an acronym here (fully named in the Tech Consultant
+    # bullet below). It is a forecasting architecture, not an LLM — listing
+    # it under LLMs & AI read wrong to any ML reviewer.
+    "ML Engineering: Python, SQL, scikit-learn, XGBoost, TensorFlow, PyTorch, TFT, FastAPI, Streamlit",
     "MLOps & Pipelines: MLflow, Prefect, Dagster, Docker, Terraform, GitHub Actions, Kedro",
     "Cloud & Data: AWS SageMaker, GCP (BigQuery, Spanner, ADK, Cloud Run), Azure Databricks",
-    "LLMs & AI: RAG pipelines, Google ADK, LangChain, NER, MCP, Temporal Fusion Transformers",
+    "LLMs & AI: RAG pipelines, Google ADK, LangChain, NER, MCP",
 ]
 for comp in competencies:
     cv.set_font("Helvetica", "", 8.5)
@@ -153,29 +163,21 @@ for i, entry in enumerate(cv_entries):
 cv.ln(2.5)
 
 # -- FEATURED PROJECTS --
+# Rendered from content/projects.toml (cv = true entries) — URLs and project
+# selection can no longer drift from the README/site.
 cv.section_title("Featured Projects")
 
-projects = [
-    ("LLM RAG Pipeline (Portuguese Food & Wine Guide)",
-     "Qdrant, Flask, PostgreSQL, Grafana, GPT-4o, Docker Compose",
-     "https://github.com/RuiFSP/llmzoomcamp-2026-final-project"),
-    ("Data Engineering Platform (GitHub Analytics)",
-     "Terraform, GCS, BigQuery, Bruin, Streamlit, Cloud Run, CI/CD",
-     "https://github.com/RuiFSP/dezoomcamp-2026-final-project"),
-    ("MLOps Pipeline (Premier League Prediction, 61.8% accuracy)",
-     "FastAPI, MLflow, Prefect, PostgreSQL, Grafana, Docker, GitHub Actions",
-     "https://github.com/RuiFSP/mlops-2025-final_project"),
-    ("Bike Demand Forecasting (Next-Hour, Kedro)",
-     "Kedro, CatBoost, Dash, Docker",
-     "https://github.com/RuiFSP/kedro-bike-demand-pipeline"),
-]
-for title, stack, url in projects:
+cv_projects = [p for p in load_projects() if p.get("cv")]
+if not cv_projects:
+    raise SystemExit("error: no projects with cv = true in content/projects.toml")
+for p in cv_projects:
+    url = p.get("url") or f"https://github.com/RuiFSP/{p['name']}"
     cv.set_font("Helvetica", "B", 8.5)
     cv.set_text_color(33, 33, 33)
-    cv.cell(cv.page_w, 4.2, title, new_x="LMARGIN", new_y="NEXT")
+    cv.cell(cv.page_w, 4.2, p["cv_title"], new_x="LMARGIN", new_y="NEXT")
     cv.set_font("Helvetica", "I", 7.5)
     cv.set_text_color(100, 100, 100)
-    cv.cell(cv.page_w, 4.0, stack, link=url, new_x="LMARGIN", new_y="NEXT")
+    cv.cell(cv.page_w, 4.0, p["cv_stack"], link=url, new_x="LMARGIN", new_y="NEXT")
 
 cv.ln(1)
 
@@ -185,8 +187,8 @@ cv.section_title("Education")
 edu = [
     ("Data Science & AI Bootcamp", "Le Wagon, 2023"),
     ("Full Stack Developer Bootcamp", "Code for All_, 2022"),
-    ("MBA, Business Administration", "ISEG, 2013"),
     ("Lean Six Sigma Black Belt", "ASQ, 2014"),
+    ("MBA, Business Administration", "ISEG, 2013"),
     ("MSc, Mechanical Engineering", "Instituto Superior Tecnico (IST), 2007"),
 ]
 for title, detail in edu:
