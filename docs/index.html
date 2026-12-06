@@ -2069,6 +2069,7 @@
             <li><span class="stat-label"><img src="assets/icons/icon-branch.svg" alt="" aria-hidden="true" />Forks</span><span id="stat-forks" aria-live="polite">—</span></li>
             <li><span class="stat-label"><img src="assets/icons/icon-pr.svg" alt="" aria-hidden="true" />Pull Requests</span><span id="stat-prs" aria-live="polite">—</span></li>
             <li><span class="stat-label"><img src="assets/icons/icon-issue.svg" alt="" aria-hidden="true" />Issues</span><span id="stat-issues" aria-live="polite">—</span></li>
+            <li><span class="stat-label"><img src="assets/icons/icon-sword.svg" alt="" aria-hidden="true" />Last active</span><span id="stat-active" aria-live="polite">—</span></li>
           </ul>
 
           <div>
@@ -2956,6 +2957,7 @@
         var forksEl = document.getElementById("stat-forks");
         var prsEl = document.getElementById("stat-prs");
         var issuesEl = document.getElementById("stat-issues");
+        var activeEl = document.getElementById("stat-active");
         var expText = document.getElementById("exp-text");
         var expBar = document.getElementById("exp-bar");
         var userUrl = "https://api.github.com/users/" + githubUser;
@@ -3008,6 +3010,17 @@
           featuredReposCache = featured.slice();
           var totalStars = ownRepos.reduce(function (acc, repo) { return acc + (repo.stargazers_count || 0); }, 0);
           var totalForks = ownRepos.reduce(function (acc, repo) { return acc + (repo.forks_count || 0); }, 0);
+
+          // Most recent push across own (non-fork) repos — real activity signal.
+          var lastPushedAt = ownRepos.reduce(function (acc, repo) {
+            var t = repo.pushed_at ? new Date(repo.pushed_at).getTime() : 0;
+            return t > acc ? t : acc;
+          }, 0);
+          if (activeEl) {
+            activeEl.textContent = lastPushedAt
+              ? formatRelativeTime(new Date(lastPushedAt).toISOString())
+              : "—";
+          }
 
           starsEl.textContent = formatCount(totalStars);
           forksEl.textContent = formatCount(totalForks);
