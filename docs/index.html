@@ -8,6 +8,13 @@
   <link rel="icon" type="image/png" href="https://github.com/RuiFSP.png?size=64" />
   <link rel="canonical" href="https://ruifsp.github.io/RuiFSP/" />
   <meta name="theme-color" content="#071634" />
+  <!-- Preload the critical webfonts so they are fetched while HTML parses,
+       before first paint. Without this a slower device paints text with the
+       fallback monospace and swaps when the webfont lands: the whole page
+       reflows (Lighthouse 12 counts it as CLS 0.30; fast machines race the
+       font and show ~0.01, which hid the problem locally). -->
+  <link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <meta name="description" content="Rui Pinto — ML Engineer in Lisbon building production ML systems, MLOps pipelines, and LLM/RAG apps. Deloitte AI & Data, Python, AWS/GCP, FastAPI, MLflow." />
   <meta property="og:title" content="Rui Pinto | ML Engineer — Production ML, MLOps, LLMs" />
@@ -162,9 +169,11 @@
       font-size: 13px;
       color: var(--text-main);
       text-decoration: none;
-      /* >= 24x24 CSS px touch target (WCAG 2.5.8) */
+      /* >= 24x24 CSS px touch target (WCAG 2.5.8). Positive padding only:
+         negative margins make the hit box overlap the nav, which
+         Lighthouse 12 target-size scores as an obscured 23px target
+         (failed in CI on Chrome's fractional layout, passed locally). */
       padding: 6px 4px;
-      margin: -6px -4px;
     }
 
     .brand-dot {
@@ -2319,6 +2328,15 @@
       var start = Date.now();
       var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       function prefersReducedMotion() { return reduceMotionQuery.matches; }
+      // Decorative DOM (fireflies/cityscape/stars) is built during idle time
+      // instead of synchronously at parse: on the CI runner the synchronous
+      // build was most of a 1.4s scriptEvaluation, which dominates TBT and
+      // drags the performance score. timeout=2000 guarantees it still runs
+      // when the main thread never goes idle.
+      function deferIdle(fn) {
+        if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 2000 });
+        else setTimeout(fn, 1);
+      }
       var clock = document.getElementById("clock");
       var typing = document.getElementById("typing");
       var lines = [
@@ -3192,8 +3210,8 @@
       }
 
       // === CRITICAL VISUALS (always run, before init) ===
-      // Fireflies
-      (function() {
+      // Fireflies (decorative — built during idle time)
+      deferIdle(function() {
         var container = document.createElement("div");
         container.className = "firefly-container";
         try { document.body.appendChild(container); } catch(e) {}
@@ -3214,10 +3232,10 @@
           ff2.style.background = "radial-gradient(circle at center, " + colors[j % 3] + ", transparent)";
           try { container.appendChild(ff2); } catch(e) {}
         }
-      })();
+      });
 
-      // Cityscape
-      (function buildCityscape() {
+      // Cityscape (decorative — built during idle time)
+      deferIdle(function buildCityscape() {
         try {
           var city = document.createElement("div");
           city.className = "cityscape";
@@ -3258,10 +3276,10 @@
             }
           }
         } catch(e) {}
-      })();
+      });
 
-      // Sky scene stars
-      (function() {
+      // Sky scene stars (decorative — built during idle time)
+      deferIdle(function() {
         try {
           var sky = document.getElementById("sky-scene");
           if (!sky) return;
@@ -3274,7 +3292,7 @@
             sky.appendChild(star);
           }
         } catch(e) {}
-      })();
+      });
 
       // === LOADING SCREEN ===
       var loadingScreen = document.getElementById("loading-screen");
