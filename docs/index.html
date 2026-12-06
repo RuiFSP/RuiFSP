@@ -1853,6 +1853,24 @@
       .loading-title { font-size: 14px; }
       .loading-bar-track { width: 180px; }
     }
+
+    /* === REDUCED MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      /* Decorative layers positioned *by* their animation (no base left/right)
+         would collapse to left:auto once frozen — hide them instead. */
+      .firefly-container,
+      .map-sprite.boat, .map-sprite.boat2,
+      .map-sprite.airship, .map-sprite.airship2, .map-sprite.airship3,
+      .map-cloud, .map-radar::after,
+      .mission-runner,
+      .sky-scene .comet, .sky-scene .comet2 { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1899,7 +1917,7 @@
         <button class="music-toggle" id="music-toggle" type="button">Play</button>
         <label class="music-volume-label" for="music-volume">Vol</label>
         <input class="music-volume" id="music-volume" type="range" min="0" max="100" value="25" aria-label="Background music volume" />
-        <button class="sfx-toggle on" id="sfx-toggle" type="button" title="Toggle sound effects">SFX</button>
+        <button class="sfx-toggle on" id="sfx-toggle" type="button" title="Toggle sound effects" aria-pressed="true">SFX</button>
       </div>
       <div class="top-clock" id="clock">Session 00:00:00</div>
     </header>
@@ -1911,9 +1929,9 @@
             <div>
               <h1 class="panel-title">Current Mission</h1>
               <div class="class-selector" id="class-selector" aria-label="Class selection">
-                <button class="class-btn" data-class="ds">Data Scientist</button>
-                <button class="class-btn active" data-class="ml">ML Engineer</button>
-                <button class="class-btn" data-class="mlops">MLOps Engineer</button>
+                <button class="class-btn" data-class="ds" aria-pressed="false">Data Scientist</button>
+                <button class="class-btn active" data-class="ml" aria-pressed="true">ML Engineer</button>
+                <button class="class-btn" data-class="mlops" aria-pressed="false">MLOps Engineer</button>
               </div>
               <p class="mission-text" id="mission-text">Building ML/AI products for Business</p>
               <p class="mission-sub" id="mission-sub">From data pipelines to serving.<br />From prototype to production.</p>
@@ -2203,7 +2221,7 @@
             <button class="search-chip" type="button" data-chip="cloud">Cloud</button>
           </div>
           <p class="search-help" id="repo-search-help">Type repo name, description, or language.</p>
-          <button class="side-quests-toggle" id="side-quests-toggle" type="button">&#x1F4DA; Show Side Quests</button>
+          <button class="side-quests-toggle" id="side-quests-toggle" type="button" aria-expanded="false" aria-controls="side-quests-content">&#x1F4DA; Show Side Quests</button>
           <div class="collapsible-content collapsed" id="side-quests-content">
             <ul class="side-quest-list" id="side-quest-list">
               <li class="side-quest-item"><span>Loading side quests...</span><span class="side-quest-status">---</span></li>
@@ -2254,6 +2272,8 @@
   <script>
     (function () {
       var start = Date.now();
+      var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function prefersReducedMotion() { return reduceMotionQuery.matches; }
       var clock = document.getElementById("clock");
       var typing = document.getElementById("typing");
       var lines = [
@@ -2340,6 +2360,7 @@
           sfxEnabled = !sfxEnabled;
           sfxToggle.classList.toggle("on", sfxEnabled);
           sfxToggle.textContent = sfxEnabled ? "SFX" : "Mute";
+          sfxToggle.setAttribute("aria-pressed", String(sfxEnabled));
           if (sfxEnabled) playSfx("click");
         });
       }
@@ -2459,7 +2480,9 @@
         currentClass = cls;
         localStorage.setItem("quest-class", cls);
         classButtons.forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-class") === cls);
+          var isActive = btn.getAttribute("data-class") === cls;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
         });
         missionText.textContent = data.mission;
         missionSub.innerHTML = data.sub;
@@ -2667,7 +2690,7 @@
           applyRepoSearch();
           playSfx("click");
           var target = document.getElementById("activity");
-          if (target) target.scrollIntoView({ behavior: "smooth" });
+          if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
         });
       });
 
@@ -2763,6 +2786,7 @@
       if (sideQuestsToggle) {
         sideQuestsToggle.addEventListener("click", function () {
           sideQuestsVisible = !sideQuestsVisible;
+          sideQuestsToggle.setAttribute("aria-expanded", String(sideQuestsVisible));
           if (sideQuestsVisible) {
             sideQuestsContent.className = "collapsible-content expanded";
             sideQuestsToggle.textContent = "\u{1F4DA} Hide Side Quests";
@@ -3012,6 +3036,11 @@
 
       // === TYPING ===
       function typeLine(text) {
+        if (prefersReducedMotion()) {
+          // No character-by-character animation: show the line whole.
+          typing.textContent = text;
+          return;
+        }
         var i = 0;
         typing.innerHTML = "<span class=\"cursor\"></span>";
         var timer = setInterval(function () {
