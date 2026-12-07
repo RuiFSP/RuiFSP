@@ -134,9 +134,15 @@
     }
 
     .panel {
-      background: linear-gradient(180deg, var(--panel) 0%, var(--panel-dark) 100%);
-      border: 2px solid var(--border);
-      box-shadow: inset 0 0 0 2px rgba(207, 236, 255, 0.14);
+      /* FF7 menu window: diagonal rich-blue -> near-black fill, beveled
+         white ridge border and an inner hairline for the double-window
+         look (border stays 2px so no layout shift vs the old solid border). */
+      background: linear-gradient(145deg, #1d3f9e 0%, #0d1f5e 45%, #050b26 100%);
+      border: 2px ridge #e9edf5;
+      box-shadow:
+        inset 0 0 0 1px rgba(233, 237, 245, 0.4),
+        inset 0 16px 34px rgba(2, 6, 22, 0.35),
+        0 4px 0 rgba(2, 5, 18, 0.55);
       border-radius: var(--radius);
       padding: 10px;
     }
@@ -1072,7 +1078,8 @@
       color: var(--text-main);
       text-decoration: none;
       position: relative;
-      overflow: hidden;
+      /* no overflow:hidden — it would clip the FF7 menu cursor at the
+         card's left edge; hover only uses transform/shadow anyway */
     }
 
     .repo-card:hover {
@@ -1228,8 +1235,9 @@
       align-items: flex-start;
       margin: 10px 0;
       padding: 14px 36px 14px 14px;
-      background: linear-gradient(180deg, #0c2f74 0%, #0a285e 100%);
-      border: 3px solid var(--border);
+      /* FF7 dialogue window */
+      background: linear-gradient(145deg, #1d3f9e 0%, #0d1f5e 45%, #050b26 100%);
+      border: 3px ridge #e9edf5;
       border-radius: var(--radius);
       box-shadow: inset 0 0 0 2px rgba(207, 236, 255, 0.14), 0 0 0 3px var(--pixel-shadow);
       position: relative;
@@ -1496,8 +1504,9 @@
       align-items: center;
       gap: 16px;
       padding: 16px;
-      background: linear-gradient(180deg, #0a2353 0%, #081c43 100%);
-      border: 2px solid var(--accent-gold);
+      /* FF7 window fill, gold ridge border keeps the save-point accent */
+      background: linear-gradient(145deg, #1d3f9e 0%, #0d1f5e 45%, #050b26 100%);
+      border: 2px ridge var(--accent-gold);
       border-radius: 6px;
       position: relative;
       overflow: hidden;
@@ -1687,6 +1696,47 @@
       }
       a { color: #0645ad !important; text-decoration: none; }
       .materia-orb-inner, .achievement-badge, .equip-slot img, .career-icon { filter: grayscale(0.3); }
+    }
+
+    /* === FF7 MENU CURSOR ===
+       The golden pointer that bobs beside the selected item in FF menus.
+       Absolutely positioned so hover never shifts layout; frozen (but still
+       visible) under prefers-reduced-motion by the global animation rule. */
+    .menu a, .search-chip, .class-btn, .action-btn, .save-btn,
+    .repo-card, .side-quests-toggle, .music-toggle, .sfx-toggle {
+      position: relative;
+    }
+
+    .menu a::before, .search-chip::before, .class-btn::before,
+    .action-btn::before, .save-btn::before, .repo-card::before,
+    .side-quests-toggle::before, .music-toggle::before, .sfx-toggle::before {
+      content: "";
+      position: absolute;
+      left: -13px;
+      top: 50%;
+      width: 0;
+      height: 0;
+      border: 5px solid transparent;
+      border-left: 7px solid var(--accent-gold);
+      opacity: 0;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .menu a:hover::before, .menu a.active::before,
+    .search-chip:hover::before, .search-chip.active::before,
+    .class-btn:hover::before, .class-btn.active::before,
+    .action-btn:hover::before, .save-btn:hover::before,
+    .repo-card:hover::before, .side-quests-toggle:hover::before,
+    .music-toggle:hover::before, .sfx-toggle:hover::before {
+      opacity: 1;
+      animation: ff7-cursor-bob 0.7s steps(2, end) infinite;
+    }
+
+    @keyframes ff7-cursor-bob {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(-50%) translateX(4px); }
     }
 
     /* === LOADING SCREEN === */
