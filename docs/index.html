@@ -895,6 +895,55 @@
       100% { transform: translateY(-46px) scale(1); opacity: 0; }
     }
 
+    /* Achievement unlock banner — FF7 item-get window, bottom-right */
+    .ach-banner {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 70;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 14px;
+      max-width: 330px;
+      background: linear-gradient(145deg, #1d3f9e 0%, #0d1f5e 45%, #050b26 100%);
+      border: 2px ridge #e9edf5;
+      border-radius: 6px;
+      box-shadow: 0 4px 0 rgba(2, 5, 18, 0.55);
+      animation: ach-banner-in 0.35s steps(6, end);
+    }
+
+    @keyframes ach-banner-in {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .ach-banner img {
+      width: 34px;
+      height: 34px;
+      image-rendering: pixelated;
+      flex: 0 0 auto;
+    }
+
+    .ach-banner-col { min-width: 0; }
+
+    .ach-banner-title {
+      display: block;
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      color: var(--accent-gold);
+      margin-bottom: 5px;
+      line-height: 1.2;
+    }
+
+    .ach-banner-sub {
+      display: block;
+      font-family: "VT323", monospace;
+      font-size: 18px;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
     .exp-text { color: var(--text-dim); font-size: 20px; margin-bottom: 3px; }
 
     .bar {
@@ -1743,6 +1792,25 @@
       flex: 1;
       height: 1px;
       background: repeating-linear-gradient(to right, rgba(247, 207, 103, 0.4) 0, rgba(247, 207, 103, 0.4) 4px, transparent 4px, transparent 8px);
+    }
+
+    /* FF7 field-location card: white outlined text that wipes in on scroll.
+       wipe-armed is added by JS only — if JS never runs, labels stay fully
+       visible (safe default). */
+    .dungeon-label span {
+      display: inline-block;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 2px 2px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    .dungeon-label.wipe-armed span {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.7s steps(14, end);
+    }
+
+    .dungeon-label.wipe-armed.in span {
+      clip-path: inset(0 0 0 0);
     }
 
     /* TOGGLE SECTION */
@@ -3163,6 +3231,110 @@
       }
 
       // === ACHIEVEMENTS ===
+      // === ACHIEVEMENT UNLOCKS ===
+      var ACH_STORE_KEY = "quest-achievements-v1";
+      var pendingJingle = false;
+
+      // Original ascending C-E-G-C flourish on a square wave — deliberately
+      // NOT any copyrighted melody. Returns false when the AudioContext is
+      // still locked (no gesture yet); the jingle is then queued and plays
+      // on the visitor's first real interaction instead.
+      function playVictoryJingle() {
+        if (!sfxEnabled) return true; // muted counts as "handled"
+        try {
+          // Never create/resume a context pre-gesture: that logs an autoplay
+          // warning. If none exists yet, queue for the first interaction.
+          if (!audioCtx) return false;
+          var ctx = audioCtx;
+          if (ctx.state !== "running") return false;
+          var notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach(function (freq, i) {
+            var t0 = ctx.currentTime + i * 0.13;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(0.08, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.36);
+          });
+          return true;
+        } catch (e) { return false; }
+      }
+
+      function armPendingJingle() {
+        if (pendingJingle) return;
+        pendingJingle = true;
+        var onGesture = function () {
+          document.removeEventListener("pointerdown", onGesture, true);
+          document.removeEventListener("keydown", onGesture, true);
+          if (!pendingJingle) return;
+          pendingJingle = false;
+          getAudioCtx(); // kick off resume()
+          setTimeout(playVictoryJingle, 80); // let the resume settle
+        };
+        document.addEventListener("pointerdown", onGesture, true);
+        document.addEventListener("keydown", onGesture, true);
+      }
+
+      function showAchievementBanner(title, sub, iconSrc) {
+        var b = document.createElement("div");
+        b.className = "ach-banner";
+        b.setAttribute("role", "status");
+        var icon = document.createElement("img");
+        icon.src = iconSrc;
+        icon.alt = "";
+        var col = document.createElement("div");
+        col.className = "ach-banner-col";
+        var t = document.createElement("span");
+        t.className = "ach-banner-title";
+        t.textContent = title;
+        var s = document.createElement("span");
+        s.className = "ach-banner-sub";
+        s.textContent = sub;
+        col.appendChild(t);
+        col.appendChild(s);
+        b.appendChild(icon);
+        b.appendChild(col);
+        document.body.appendChild(b);
+        if (!playVictoryJingle()) armPendingJingle();
+        setTimeout(function () { b.remove(); }, 3400);
+      }
+
+      function reportAchievementChanges(unlockedKeys, badgeByName, badgeCount) {
+        // localStorage can throw (private mode / file://) — treat failure as
+        // "first visit" so the feature degrades to a single summary banner.
+        var prev = null;
+        try { prev = JSON.parse(localStorage.getItem(ACH_STORE_KEY)); } catch (e) { prev = null; }
+        var isFirstVisit = !Array.isArray(prev);
+        try { localStorage.setItem(ACH_STORE_KEY, JSON.stringify(unlockedKeys)); } catch (e) {}
+        if (!unlockedKeys.length) return;
+
+        if (isFirstVisit) {
+          var first = badgeByName[unlockedKeys[0]];
+          setTimeout(function () {
+            showAchievementBanner("ACHIEVEMENTS UNLOCKED",
+              unlockedKeys.length + " of " + badgeCount + " earned",
+              first && first.icon ? first.icon : "assets/sprites/ach-pipeline.svg");
+          }, 1800);
+          return;
+        }
+
+        var fresh = unlockedKeys.filter(function (k) { return prev.indexOf(k) === -1; });
+        fresh.slice(0, 3).forEach(function (k, i) {
+          var badge = badgeByName[k];
+          setTimeout(function () {
+            showAchievementBanner("ACHIEVEMENT UNLOCKED",
+              badge && badge.name ? badge.name : k,
+              badge && badge.icon ? badge.icon : "assets/sprites/ach-pipeline.svg");
+          }, 1800 + i * 3600);
+        });
+      }
+
       function updateAchievements(repos) {
         var badges = document.querySelectorAll(".achievement-badge");
         var ownRepos = repos.filter(function (r) { return !r.fork; });
@@ -3178,13 +3350,23 @@
           oss: false
         };
 
+        var badgeByName = {};
+        var unlockedKeys = [];
         badges.forEach(function (badge) {
           var ach = badge.getAttribute("data-ach");
           if (checks[ach]) {
             badge.classList.remove("locked");
             badge.classList.add("unlocked");
           }
+          var tip = badge.querySelector(".ach-tooltip");
+          var img = badge.querySelector("img");
+          badgeByName[ach] = {
+            name: tip ? tip.textContent : ach,
+            icon: img ? img.getAttribute("src") : ""
+          };
+          if (badge.classList.contains("unlocked")) unlockedKeys.push(ach);
         });
+        reportAchievementChanges(unlockedKeys, badgeByName, badges.length);
       }
 
       // === HYDRATE ===
@@ -3422,6 +3604,20 @@
         item.style.transitionDelay = (idx * 0.12) + "s";
         revealObserver.observe(item);
       });
+
+      // === LOCATION TITLE CARDS (FF7 field-entry wipe) ===
+      // Arming happens in JS only so a script failure leaves labels visible.
+      var locLabels = document.querySelectorAll(".dungeon-label");
+      locLabels.forEach(function (el) { el.classList.add("wipe-armed"); });
+      var locObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            locObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      locLabels.forEach(function (el) { locObserver.observe(el); });
 
       // Flashback observer removed
 
