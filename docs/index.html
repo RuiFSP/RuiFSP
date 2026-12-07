@@ -2387,7 +2387,7 @@
               <div class="bar"><span id="exp-bar" style="width:0%"></span></div>
               <div class="limit-row">
                 <span class="limit-label">LIMIT</span>
-                <button type="button" class="limit-gauge" id="limit-gauge" aria-label="Limit break gauge — fills as you scroll. Activate when full to unleash a limit break.">
+                <button type="button" class="limit-gauge" id="limit-gauge" aria-label="Limit break gauge at 0% — fills as you scroll. Activate when full to unleash a limit break.">
                   <span class="limit-fill" id="limit-fill"></span>
                   <span class="limit-state" id="limit-state">0%</span>
                 </button>
@@ -3058,6 +3058,12 @@
         var pct = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 100;
         limitFill.style.width = pct + "%";
         limitState.textContent = pct >= 100 ? "READY" : pct + "%";
+        // axe label-content-name-mismatch: the accessible name must contain
+        // the visible text, which changes between "0%" and "READY"
+        limitGauge.setAttribute("aria-label",
+          "Limit break gauge at " + limitState.textContent +
+          (pct >= 100 ? " — ready, activate to unleash a limit break"
+                      : " — fills as you scroll"));
         if (pct >= 100 && !limitReady) {
           limitReady = true;
           limitGauge.classList.add("ready");
