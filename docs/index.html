@@ -808,6 +808,93 @@
 
     .level { color: var(--accent-gold); font-size: 22px; line-height: 1.2; }
     .exp-wrap { margin-top: 4px; }
+    /* LIMIT gauge — fills with scroll progress; click/Enter when full */
+    .limit-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+      margin-bottom: 4px;
+    }
+
+    .limit-label {
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      color: var(--accent-orange);
+      letter-spacing: 1px;
+    }
+
+    .limit-gauge {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      padding: 0;
+      border: 2px solid rgba(255, 166, 77, 0.55);
+      border-radius: 3px;
+      background: rgba(2, 8, 26, 0.65);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .limit-gauge:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .limit-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #d9700a 0%, #ffa64d 60%, #ffe066 100%);
+      transition: width 0.25s steps(8, end);
+    }
+
+    .limit-state {
+      position: relative;
+      z-index: 1;
+      font-family: "Press Start 2P", monospace;
+      font-size: 7px;
+      color: #fff;
+      text-shadow: 1px 1px 0 #000;
+      line-height: 1;
+    }
+
+    .limit-gauge.ready {
+      border-color: var(--accent-yellow);
+      animation: limit-ready-flash 0.6s steps(2, end) infinite;
+    }
+
+    .limit-gauge.ready .limit-state { color: var(--accent-yellow); }
+
+    @keyframes limit-ready-flash {
+      0%, 100% { box-shadow: 0 0 0 rgba(255, 224, 102, 0); }
+      50% { box-shadow: 0 0 10px rgba(255, 224, 102, 0.85); }
+    }
+
+    /* RPG damage-number popups (fixed positioning = viewport coords) */
+    .damage-number {
+      position: fixed;
+      z-index: 60;
+      font-family: "Press Start 2P", monospace;
+      font-size: 14px;
+      color: var(--accent-yellow);
+      text-shadow: 2px 2px 0 #1a1200, 0 0 8px rgba(255, 224, 102, 0.6);
+      pointer-events: none;
+      animation: damage-float 1s ease-out forwards;
+    }
+
+    @keyframes damage-float {
+      0% { transform: translateY(0) scale(1.25); opacity: 1; }
+      25% { transform: translateY(-12px) scale(1); opacity: 1; }
+      100% { transform: translateY(-46px) scale(1); opacity: 0; }
+    }
+
     .exp-text { color: var(--text-dim); font-size: 20px; margin-bottom: 3px; }
 
     .bar {
@@ -2144,6 +2231,13 @@
             <div class="exp-wrap">
               <p class="exp-text" id="exp-text">Exp — / —</p>
               <div class="bar"><span id="exp-bar" style="width:0%"></span></div>
+              <div class="limit-row">
+                <span class="limit-label">LIMIT</span>
+                <button type="button" class="limit-gauge" id="limit-gauge" aria-label="Limit break gauge — fills as you scroll. Activate when full to unleash a limit break.">
+                  <span class="limit-fill" id="limit-fill"></span>
+                  <span class="limit-state" id="limit-state">0%</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -2556,6 +2650,24 @@
         return Math.floor(seconds / 86400) + "d ago";
       }
 
+      // === DAMAGE NUMBERS ===
+      // Floats an RPG-style number over an element. Fixed positioning so the
+      // coords are viewport-relative at spawn time; skipped entirely under
+      // reduced motion (the animation IS the effect).
+      function spawnDamageNumber(target, text) {
+        if (prefersReducedMotion() || !target || !text) return;
+        var rect = target.getBoundingClientRect();
+        if (rect.width === 0) return;
+        if (rect.top < 8 || rect.top > window.innerHeight - 8) return; // offscreen
+        var n = document.createElement("span");
+        n.className = "damage-number";
+        n.textContent = text;
+        n.style.left = Math.round(rect.left + Math.max(0, rect.width * 0.35)) + "px";
+        n.style.top = Math.round(rect.top - 2) + "px";
+        document.body.appendChild(n);
+        setTimeout(function () { n.remove(); }, 1100);
+      }
+
       // === CLASS SELECTOR ===
       var classData = {
         ds: {
@@ -2775,6 +2887,50 @@
         });
       }
 
+      // === LIMIT GAUGE ===
+      // Fills with scroll progress so the limit break (previously Konami-only,
+      // i.e. almost never seen) becomes discoverable. Konami stays as the
+      // cheat-code path; both re-arm hasTriggeredLimit before firing, the
+      // same pattern the Konami handler already uses.
+      var limitGauge = document.getElementById("limit-gauge");
+      var limitFill = document.getElementById("limit-fill");
+      var limitState = document.getElementById("limit-state");
+      var limitReady = false;
+
+      function updateLimitGauge() {
+        if (!limitGauge || !limitFill || !limitState) return;
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 100;
+        limitFill.style.width = pct + "%";
+        limitState.textContent = pct >= 100 ? "READY" : pct + "%";
+        if (pct >= 100 && !limitReady) {
+          limitReady = true;
+          limitGauge.classList.add("ready");
+          // chime only if the AudioContext is already unlocked — a scroll is
+          // not a user gesture, so this avoids new autoplay console warnings
+          if (audioCtx && audioCtx.state === "running") playSfx("class");
+        } else if (pct < 100 && limitReady) {
+          limitReady = false;
+          limitGauge.classList.remove("ready");
+        }
+      }
+
+      function fireLimitFromGauge() {
+        if (!limitReady) return;
+        hasTriggeredLimit = false;
+        triggerLimitBreak();
+        limitReady = false;
+        limitGauge.classList.remove("ready");
+        limitFill.style.width = "0%";
+        limitState.textContent = "0%";
+      }
+
+      window.addEventListener("scroll", updateLimitGauge, { passive: true });
+      window.addEventListener("resize", updateLimitGauge, { passive: true });
+      if (limitGauge) limitGauge.addEventListener("click", fireLimitFromGauge);
+      updateLimitGauge();
+
       // === KONAMI EASTER EGG ===
       // ↑↑↓↓←→←→BA — "RUI UNLEASHED"
       var konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
@@ -2820,6 +2976,7 @@
           if (chipVal || skill) orb.classList.add("active-filter");
           applyRepoSearch();
           playSfx("click");
+          spawnDamageNumber(orb, "+AP");
           var target = document.getElementById("activity");
           if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
         });
@@ -3134,6 +3291,22 @@
 
         if (prs) prsEl.textContent = formatCount(prs.total_count || 0);
         if (issues) issuesEl.textContent = formatCount(issues.total_count || 0);
+
+        // Damage-number popups on the hydrated values — delayed past the
+        // loading screen (z-index 9999) and staggered so they read as
+        // separate hits rather than one blob.
+        setTimeout(function () {
+          ["stat-stars", "stat-forks", "stat-prs", "stat-issues"].forEach(function (id, idx) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            var val = (el.textContent || "").trim();
+            if (!val || val === "—") return;
+            setTimeout(function () { spawnDamageNumber(el, val); }, idx * 130);
+          });
+          var expEl = document.getElementById("exp-text");
+          var m = expEl ? (expEl.textContent || "").match(/Exp\s+([\d,]+)/) : null;
+          if (m) setTimeout(function () { spawnDamageNumber(expEl, "+" + m[1]); }, 4 * 130);
+        }, 1200);
       }
 
       function mapActivityEvents(events) {
