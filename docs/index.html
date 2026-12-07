@@ -944,6 +944,92 @@
       line-height: 1.1;
     }
 
+    /* Chocobo side-quest toast (inside the map panel) */
+    .sidequest-toast {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 12;
+      padding: 8px 10px;
+      background: linear-gradient(145deg, #1d3f9e 0%, #0d1f5e 45%, #050b26 100%);
+      border: 2px ridge #e9edf5;
+      border-radius: 6px;
+      font-family: "VT323", monospace;
+      font-size: 18px;
+      line-height: 1.15;
+      color: var(--text-main);
+      pointer-events: none;
+      animation: ach-banner-in 0.3s steps(5, end);
+    }
+
+    .sidequest-toast b {
+      display: block;
+      font-family: "Press Start 2P", monospace;
+      font-size: 7px;
+      color: var(--accent-gold);
+      margin-bottom: 5px;
+    }
+
+    /* Chocobo is clickable even though .map-sprites is pointer-events:none */
+    .map-sprite.chocobo { pointer-events: auto; cursor: pointer; }
+
+    .map-sprite.chocobo.dashing {
+      animation: chocobo-dash 1.4s steps(12, end) forwards;
+      z-index: 5;
+    }
+
+    @keyframes chocobo-dash {
+      from { left: 46%; bottom: 52%; opacity: 1; }
+      to { left: 108%; bottom: 46%; opacity: 1; }
+    }
+
+    .map-sprite.chocobo.returning {
+      animation: chocobo-return 1.4s steps(12, end) forwards;
+      z-index: 5;
+    }
+
+    @keyframes chocobo-return {
+      from { left: -8%; bottom: 46%; opacity: 1; }
+      to { left: 46%; bottom: 52%; opacity: 1; }
+    }
+
+    /* Meteor easter egg (SEPHIROTH / moon click) */
+    .meteor-dark {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      background: rgba(2, 4, 14, 0.45);
+      pointer-events: none;
+      animation: meteor-dark 3.2s ease-in-out forwards;
+    }
+
+    @keyframes meteor-dark {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .meteor {
+      position: absolute;
+      top: -12%;
+      width: 4px;
+      height: 64px;
+      background: linear-gradient(to bottom, #ffe066 0%, #ff6f61 55%, rgba(255, 111, 97, 0) 100%);
+      border-radius: 2px;
+      pointer-events: none;
+      animation: meteor-drop 1.6s linear forwards;
+    }
+
+    @keyframes meteor-drop {
+      from { transform: rotate(-40deg) translateY(0); opacity: 1; }
+      to { transform: rotate(-40deg) translateY(135vh); opacity: 0.6; }
+    }
+
+    /* Moon is clickable (sky-scene is pointer-events:none) */
+    .sky-scene .moon { pointer-events: auto; cursor: pointer; }
+
     .exp-text { color: var(--text-dim); font-size: 20px; margin-bottom: 3px; }
 
     .bar {
@@ -2998,6 +3084,98 @@
       window.addEventListener("resize", updateLimitGauge, { passive: true });
       if (limitGauge) limitGauge.addEventListener("click", fireLimitFromGauge);
       updateLimitGauge();
+
+      // === CHOCOBO SIDE QUESTS ===
+      // Click the chocobo on the map: it dashes off, drops a random side
+      // quest fact as an FF7 dialogue toast, then trots back.
+      var SIDE_QUEST_FACTS = [
+        "The Premier League model hits 61.8% accuracy — challenge it if you dare.",
+        "7 bootcamp cohorts cleared. Demo Day bosses defeated.",
+        "My RAG guide knows its wine. Ask me for a pairing.",
+        "Two Deloitte roles in under two years. Speedrun category: ML.",
+        "The Kedro pipeline forecasts the next hour of bike demand.",
+        "30 stars collected. The grind continues.",
+        "LLM Zoomcamp cleared with an offline eval harness. No cheats.",
+        "SQL: 5+ yrs. The original magic."
+      ];
+
+      function showSideQuestToast(text) {
+        var map = document.querySelector(".map-box");
+        if (!map) return;
+        var old = map.querySelector(".sidequest-toast");
+        if (old) old.remove();
+        var t = document.createElement("div");
+        t.className = "sidequest-toast";
+        t.setAttribute("role", "status");
+        var h = document.createElement("b");
+        h.textContent = "SIDE QUEST";
+        var body = document.createElement("span");
+        body.textContent = text;
+        t.appendChild(h);
+        t.appendChild(body);
+        map.appendChild(t);
+        setTimeout(function () { t.remove(); }, 4200);
+      }
+
+      var chocobo = document.querySelector(".map-sprite.chocobo");
+      if (chocobo) {
+        chocobo.setAttribute("title", "Click for a side quest");
+        chocobo.addEventListener("click", function () {
+          showSideQuestToast(SIDE_QUEST_FACTS[Math.floor(Math.random() * SIDE_QUEST_FACTS.length)]);
+          playSfx("click");
+          if (prefersReducedMotion()) return; // toast still shows, no dash
+          chocobo.classList.add("dashing");
+          setTimeout(function () {
+            chocobo.classList.remove("dashing");
+            chocobo.classList.add("returning");
+            setTimeout(function () { chocobo.classList.remove("returning"); }, 1500);
+          }, 1500);
+        });
+      }
+
+      // === SEPHIROTH EASTER EGG (meteor shower) ===
+      // Type SEPHIROTH anywhere, or click the moon. Motion-only: skipped
+      // entirely under reduced motion.
+      function triggerMeteorShower() {
+        if (prefersReducedMotion()) return;
+        var sky = document.getElementById("sky-scene");
+        if (!sky) return;
+        var dark = document.createElement("div");
+        dark.className = "meteor-dark";
+        document.body.appendChild(dark);
+        setTimeout(function () { dark.remove(); }, 3300);
+        for (var i = 0; i < 9; i++) {
+          (function (i) {
+            setTimeout(function () {
+              if (!sky.isConnected) return;
+              var m = document.createElement("div");
+              m.className = "meteor";
+              m.style.left = (8 + Math.random() * 88) + "%";
+              sky.appendChild(m);
+              setTimeout(function () { m.remove(); }, 1800);
+            }, i * 260 + Math.random() * 220);
+          })(i);
+        }
+        playSfx("limit");
+      }
+
+      var sephBuffer = "";
+      document.addEventListener("keydown", function (e) {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key && e.key.length === 1) {
+          sephBuffer = (sephBuffer + e.key.toUpperCase()).slice(-9);
+          if (sephBuffer === "SEPHIROTH") {
+            sephBuffer = "";
+            triggerMeteorShower();
+          }
+        }
+      });
+
+      var moon = document.querySelector(".sky-scene .moon");
+      if (moon) {
+        moon.setAttribute("title", "???");
+        moon.addEventListener("click", triggerMeteorShower);
+      }
 
       // === KONAMI EASTER EGG ===
       // ↑↑↓↓←→←→BA — "RUI UNLEASHED"
