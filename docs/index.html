@@ -1913,14 +1913,23 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      /* Decorative layers positioned *by* their animation (no base left/right)
-         would collapse to left:auto once frozen — hide them instead. */
+      /* Elements positioned *by* their animation (no base left/right) get
+         static parking spots instead of being hidden: the scene stays
+         complete for reduce-motion visitors, just still. */
+      .map-sprite.boat { left: 30%; }
+      .map-sprite.boat2 { left: 72%; }
+      .map-sprite.airship { right: 12%; }
+      .map-sprite.airship2 { left: 34%; }
+      .map-sprite.airship3 { right: 34%; }
+      .map-cloud { left: 24%; }
+      .map-cloud.c2 { left: 58%; }
+      .map-cloud.c3 { left: 8%; }
+      .mission-runner { left: 42%; }
+      /* Motion-only effects stay out: drifting particles, comet streaks and
+         the radar sweep line read as glitches when frozen. */
       .firefly-container,
-      .map-sprite.boat, .map-sprite.boat2,
-      .map-sprite.airship, .map-sprite.airship2, .map-sprite.airship3,
-      .map-cloud, .map-radar::after,
-      .mission-runner,
-      .sky-scene .comet, .sky-scene .comet2 { display: none !important; }
+      .sky-scene .comet, .sky-scene .comet2,
+      .map-radar::after { display: none !important; }
     }
   </style>
 </head>
