@@ -254,13 +254,246 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-10T20:29:53Z",
-      "size": 8311
+      "pushed_at": "2026-12-11T21:43:15Z",
+      "size": 8312
+    },
+    {
+      "name": "undercover",
+      "html_url": "https://github.com/RuiFSP/undercover",
+      "description": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "language": null,
+      "fork": true,
+      "pushed_at": "2026-12-12T19:18:03Z",
+      "size": 10921
     }
   ],
-  "prs_total": 148,
+  "prs_total": 149,
   "issues_total": 9,
   "events": [
+    {
+      "id": "23235074442",
+      "type": "PullRequestEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1377599321,
+        "name": "ed-donner/undercover",
+        "url": "https://api.github.com/repos/ed-donner/undercover"
+      },
+      "payload": {
+        "action": "opened",
+        "number": 247,
+        "pull_request": {
+          "url": "https://api.github.com/repos/ed-donner/undercover/pulls/247",
+          "id": 5795915356,
+          "number": 247,
+          "head": {
+            "ref": "ruifspinto-week1day2",
+            "sha": "81f2e851ffe8872a53bdee504cf579b96e0a3403",
+            "repo": {
+              "id": 1494276424,
+              "url": "https://api.github.com/repos/RuiFSP/undercover",
+              "name": "undercover"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "85642c143fdc4f678e9acf23769e7f0e21dfce87",
+            "repo": {
+              "id": 1377599321,
+              "url": "https://api.github.com/repos/ed-donner/undercover",
+              "name": "undercover"
+            }
+          }
+        }
+      },
+      "public": true,
+      "created_at": "2026-12-12T19:18:08Z"
+    },
+    {
+      "id": "23235028395",
+      "type": "ForkEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1377599321,
+        "name": "ed-donner/undercover",
+        "url": "https://api.github.com/repos/ed-donner/undercover"
+      },
+      "payload": {
+        "action": "forked",
+        "forkee": {
+          "id": 1494276424,
+          "node_id": "R_kgDOWRDZSA",
+          "name": "undercover",
+          "full_name": "RuiFSP/undercover",
+          "private": false,
+          "owner": {
+            "login": "RuiFSP",
+            "id": 32645151,
+            "node_id": "MDQ6VXNlcjMyNjQ1MTUx",
+            "avatar_url": "https://avatars.githubusercontent.com/u/32645151?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/RuiFSP",
+            "html_url": "https://github.com/RuiFSP",
+            "followers_url": "https://api.github.com/users/RuiFSP/followers",
+            "following_url": "https://api.github.com/users/RuiFSP/following{/other_user}",
+            "gists_url": "https://api.github.com/users/RuiFSP/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/RuiFSP/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/RuiFSP/subscriptions",
+            "organizations_url": "https://api.github.com/users/RuiFSP/orgs",
+            "repos_url": "https://api.github.com/users/RuiFSP/repos",
+            "events_url": "https://api.github.com/users/RuiFSP/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/RuiFSP/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/RuiFSP/undercover",
+          "description": null,
+          "fork": true,
+          "url": "https://api.github.com/repos/RuiFSP/undercover",
+          "forks_url": "https://api.github.com/repos/RuiFSP/undercover/forks",
+          "keys_url": "https://api.github.com/repos/RuiFSP/undercover/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/RuiFSP/undercover/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/RuiFSP/undercover/teams",
+          "hooks_url": "https://api.github.com/repos/RuiFSP/undercover/hooks",
+          "issue_events_url": "https://api.github.com/repos/RuiFSP/undercover/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/RuiFSP/undercover/events",
+          "assignees_url": "https://api.github.com/repos/RuiFSP/undercover/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/RuiFSP/undercover/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/RuiFSP/undercover/tags",
+          "blobs_url": "https://api.github.com/repos/RuiFSP/undercover/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/RuiFSP/undercover/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/RuiFSP/undercover/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/RuiFSP/undercover/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/RuiFSP/undercover/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/RuiFSP/undercover/languages",
+          "stargazers_url": "https://api.github.com/repos/RuiFSP/undercover/stargazers",
+          "contributors_url": "https://api.github.com/repos/RuiFSP/undercover/contributors",
+          "subscribers_url": "https://api.github.com/repos/RuiFSP/undercover/subscribers",
+          "subscription_url": "https://api.github.com/repos/RuiFSP/undercover/subscription",
+          "commits_url": "https://api.github.com/repos/RuiFSP/undercover/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/RuiFSP/undercover/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/RuiFSP/undercover/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/RuiFSP/undercover/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/RuiFSP/undercover/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/RuiFSP/undercover/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/RuiFSP/undercover/merges",
+          "archive_url": "https://api.github.com/repos/RuiFSP/undercover/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/RuiFSP/undercover/downloads",
+          "issues_url": "https://api.github.com/repos/RuiFSP/undercover/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/RuiFSP/undercover/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/RuiFSP/undercover/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/RuiFSP/undercover/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/RuiFSP/undercover/labels{/name}",
+          "releases_url": "https://api.github.com/repos/RuiFSP/undercover/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/RuiFSP/undercover/deployments",
+          "created_at": "2026-12-12T19:17:17Z",
+          "updated_at": "2026-12-12T19:17:18Z",
+          "pushed_at": "2026-12-12T19:18:03Z",
+          "git_url": "git://github.com/RuiFSP/undercover.git",
+          "ssh_url": "git@github.com:RuiFSP/undercover.git",
+          "clone_url": "https://github.com/RuiFSP/undercover.git",
+          "svn_url": "https://github.com/RuiFSP/undercover",
+          "homepage": null,
+          "size": 10921,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "language": null,
+          "has_issues": false,
+          "has_projects": true,
+          "has_downloads": false,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_discussions": false,
+          "forks_count": 0,
+          "mirror_url": null,
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 0,
+          "license": null,
+          "allow_forking": true,
+          "is_template": false,
+          "web_commit_signoff_required": false,
+          "has_pull_requests": true,
+          "pull_request_creation_policy": "all",
+          "topics": [],
+          "visibility": "public",
+          "forks": 0,
+          "open_issues": 0,
+          "watchers": 0,
+          "default_branch": "main"
+        }
+      },
+      "public": true,
+      "created_at": "2026-12-12T19:17:17Z"
+    },
+    {
+      "id": "29917731791",
+      "type": "PushEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 481969864,
+        "name": "RuiFSP/RuiFSP",
+        "url": "https://api.github.com/repos/RuiFSP/RuiFSP"
+      },
+      "payload": {
+        "repository_id": 481969864,
+        "push_id": 54292370982,
+        "ref": "refs/heads/main",
+        "head": "7f859261c21d40ec01b25c4d5c94f3a9402dcf00",
+        "before": "768c8b166ea6151b476f1be7ff301a123fa66197"
+      },
+      "public": true,
+      "created_at": "2026-12-11T21:43:14Z"
+    },
+    {
+      "id": "29893994886",
+      "type": "DeleteEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 481969864,
+        "name": "RuiFSP/RuiFSP",
+        "url": "https://api.github.com/repos/RuiFSP/RuiFSP"
+      },
+      "payload": {
+        "ref": "chore/stats-snapshot-48881140525",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/chore/stats-snapshot-48881140525",
+        "pusher_type": "user"
+      },
+      "public": true,
+      "created_at": "2026-12-11T21:43:16Z"
+    },
     {
       "id": "29516326494",
       "type": "PushEvent",
@@ -312,110 +545,6 @@
       },
       "public": true,
       "created_at": "2026-12-07T23:15:23Z"
-    },
-    {
-      "id": "29509750749",
-      "type": "PushEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 481969864,
-        "name": "RuiFSP/RuiFSP",
-        "url": "https://api.github.com/repos/RuiFSP/RuiFSP"
-      },
-      "payload": {
-        "repository_id": 481969864,
-        "push_id": 53616237095,
-        "ref": "refs/heads/main",
-        "head": "01773825cf248861deb28d127a0b1b7cb5a08584",
-        "before": "611e5fb8f903377788a35e27518d34ef58655ca1"
-      },
-      "public": true,
-      "created_at": "2026-12-07T22:29:31Z"
-    },
-    {
-      "id": "29388988487",
-      "type": "PushEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 1457735927,
-        "name": "RuiFSP/accountable",
-        "url": "https://api.github.com/repos/RuiFSP/accountable"
-      },
-      "payload": {
-        "repository_id": 1457735927,
-        "push_id": 53197157967,
-        "ref": "refs/heads/main",
-        "head": "62c1a6556ec0f27cf77f2c0746a4e2487f49dcff",
-        "before": "3476eeb82fadc35022898c5f0019e4c87977391e"
-      },
-      "public": true,
-      "created_at": "2026-12-04T19:55:58Z"
-    },
-    {
-      "id": "29373722845",
-      "type": "PushEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 1112953841,
-        "name": "RuiFSP/llm_engineering",
-        "url": "https://api.github.com/repos/RuiFSP/llm_engineering"
-      },
-      "payload": {
-        "repository_id": 1112953841,
-        "push_id": 53440021127,
-        "ref": "refs/heads/main",
-        "head": "af5487774881bc10829ba5b5f30e4e864d25047d",
-        "before": "c9005a8a8955b334c67c2bbeed33278dbc1a5e2d"
-      },
-      "public": true,
-      "created_at": "2026-12-06T20:23:33Z"
-    },
-    {
-      "id": "29367739786",
-      "type": "PushEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 481969864,
-        "name": "RuiFSP/RuiFSP",
-        "url": "https://api.github.com/repos/RuiFSP/RuiFSP"
-      },
-      "payload": {
-        "repository_id": 481969864,
-        "push_id": 53408910528,
-        "ref": "refs/heads/main",
-        "head": "e43ce1ef0c1af102316f0838ca576fe807b015e0",
-        "before": "c933133e5a117abf1bf03ce9e6778ba84fc8fb09"
-      },
-      "public": true,
-      "created_at": "2026-12-06T14:50:20Z"
     }
   ]
 }
