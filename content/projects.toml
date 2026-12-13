@@ -23,6 +23,12 @@
 #   cv_stack         CV stack line (required when cv = true).
 
 [[project]]
+name = "undercover"
+readme = true
+description = "UnderCover travel-insurance claims platform — FastAPI claims API, React queue dashboard, AI claims agent with eval harness (AI FDE course, in progress)"
+stack = ["Python", "FastAPI", "React", "TypeScript", "LangGraph", "Claude Agent SDK", "PostgreSQL", "Playwright", "uv"]
+
+[[project]]
 name = "accountable"
 readme = true
 featured = true
