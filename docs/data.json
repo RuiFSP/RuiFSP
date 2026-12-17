@@ -254,7 +254,7 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-14T21:53:48Z",
+      "pushed_at": "2026-12-16T15:44:23Z",
       "size": 8328
     },
     {
@@ -272,6 +272,32 @@
   "prs_total": 152,
   "issues_total": 9,
   "events": [
+    {
+      "id": "30368802085",
+      "type": "PushEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1494276424,
+        "name": "RuiFSP/undercover",
+        "url": "https://api.github.com/repos/RuiFSP/undercover"
+      },
+      "payload": {
+        "repository_id": 1494276424,
+        "push_id": 54789469753,
+        "ref": "refs/heads/main",
+        "head": "f86f4732229ba8dd559b17f346f3f963ce3f742e",
+        "before": "507a6d2604005133261eb7945809b625fbbd6a31"
+      },
+      "public": true,
+      "created_at": "2026-12-15T08:47:07Z"
+    },
     {
       "id": "23515088465",
       "type": "PullRequestEvent",
@@ -422,33 +448,6 @@
       },
       "public": true,
       "created_at": "2026-12-13T07:09:56Z"
-    },
-    {
-      "id": "30105496888",
-      "type": "CreateEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 1494276424,
-        "name": "RuiFSP/undercover",
-        "url": "https://api.github.com/repos/RuiFSP/undercover"
-      },
-      "payload": {
-        "ref": "week1day4",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/week1day4",
-        "master_branch": "main",
-        "description": null,
-        "pusher_type": "user"
-      },
-      "public": true,
-      "created_at": "2026-12-13T11:25:44Z"
     }
   ]
 }
