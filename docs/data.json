@@ -19,7 +19,7 @@
       "name": "accountable",
       "html_url": "https://github.com/RuiFSP/accountable",
       "description": "The Native Software Engineer in the Agentic Era",
-      "stargazers_count": 2,
+      "stargazers_count": 3,
       "forks_count": 0,
       "language": "TypeScript",
       "fork": false,
@@ -254,8 +254,8 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-22T12:21:09Z",
-      "size": 8344
+      "pushed_at": "2026-12-23T11:56:50Z",
+      "size": 8349
     },
     {
       "name": "undercover",
