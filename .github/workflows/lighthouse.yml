@@ -25,6 +25,7 @@ on:
       - "docs/**"
       - "lighthouserc.json"
       - ".github/workflows/lighthouse.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read

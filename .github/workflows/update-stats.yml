@@ -7,6 +7,12 @@ on:
 
 # main requires pull requests (0 approvals needed), so the workflow cannot
 # push directly. It opens a PR instead and squash-merges it itself.
+#
+# The snapshot is data-only and auto-merged immediately, so the commit carries
+# [skip ci] and the PR title does too. PR-triggered workflows would otherwise
+# create red runs against a PR whose merge ref disappears on auto-merge (or
+# wait for approval on a bot-authored PR). Validation that matters for this
+# data file runs inline in the "Validate snapshot" step below.
 permissions:
   contents: write
   pull-requests: write
@@ -23,6 +29,23 @@ jobs:
       - name: Fetch stats
         run: python scripts/fetch_github_stats.py
 
+      - name: Validate snapshot
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("docs/data.json").read_text(encoding="utf-8"))
+          required = {"user", "repos", "prs_total", "issues_total", "events"}
+          missing = required - data.keys()
+          if missing:
+              raise SystemExit(f"docs/data.json missing keys: {sorted(missing)}")
+          if not isinstance(data["repos"], list) or not isinstance(data["events"], list):
+              raise SystemExit("docs/data.json repos/events must be lists")
+          print(f"data.json ok: {len(data['repos'])} repos, {len(data['events'])} events")
+          PY
+          python scripts/perf_budget.py
+
       - name: Open and merge snapshot PR if changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -34,7 +57,7 @@ jobs:
           fi
 
           # Close leftover snapshot PRs from a previous failed merge
-          for pr in $(gh pr list --state open --author "github-actions[bot]" --json number,title --jq '.[] | select(.title == "chore: nightly GitHub stats snapshot") | .number'); do
+          for pr in $(gh pr list --state open --author "github-actions[bot]" --json number,title --jq '.[] | select(.title | startswith("chore: nightly GitHub stats snapshot")) | .number'); do
             gh pr close "$pr" --comment "Superseded by a newer snapshot run."
           done
 
@@ -43,11 +66,11 @@ jobs:
           branch="chore/stats-snapshot-${GITHUB_RUN_ID}"
           git checkout -b "$branch"
           git add docs/data.json
-          git commit -m "chore: nightly GitHub stats snapshot"
+          git commit -m "chore: nightly GitHub stats snapshot [skip ci]"
           git push origin "$branch"
           gh pr create \
-            --title "chore: nightly GitHub stats snapshot" \
-            --body "Automated nightly snapshot of docs/data.json (GitHub stats). Auto-merged by the workflow." \
+            --title "chore: nightly GitHub stats snapshot [skip ci]" \
+            --body "Automated nightly snapshot of docs/data.json (GitHub stats). Auto-merged by the workflow. Inline validation replaced PR checks for this data-only change." \
             --base main \
             --head "$branch"
           gh pr merge "$branch" --squash --delete-branch
