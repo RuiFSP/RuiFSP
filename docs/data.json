@@ -254,8 +254,8 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-26T16:31:58Z",
-      "size": 8355
+      "pushed_at": "2026-12-26T16:33:20Z",
+      "size": 8363
     },
     {
       "name": "undercover",
@@ -272,6 +272,32 @@
   "prs_total": 153,
   "issues_total": 9,
   "events": [
+    {
+      "id": "31414851579",
+      "type": "PushEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 481969864,
+        "name": "RuiFSP/RuiFSP",
+        "url": "https://api.github.com/repos/RuiFSP/RuiFSP"
+      },
+      "payload": {
+        "repository_id": 481969864,
+        "push_id": 56808496176,
+        "ref": "refs/heads/main",
+        "head": "0f219e8aef43deec9534d2e8a70adf0081ca8a7a",
+        "before": "e1d15a3fe2e7be4bd16114c00470a737963b30c5"
+      },
+      "public": true,
+      "created_at": "2026-12-26T16:31:57Z"
+    },
     {
       "id": "24969757143",
       "type": "PullRequestEvent",
@@ -457,52 +483,6 @@
       },
       "public": true,
       "created_at": "2026-12-17T22:23:38Z"
-    },
-    {
-      "id": "23896785126",
-      "type": "PullRequestEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 1377599321,
-        "name": "ed-donner/undercover",
-        "url": "https://api.github.com/repos/ed-donner/undercover"
-      },
-      "payload": {
-        "action": "merged",
-        "number": 252,
-        "pull_request": {
-          "url": "https://api.github.com/repos/ed-donner/undercover/pulls/252",
-          "id": 5804075940,
-          "number": 252,
-          "head": {
-            "ref": "ruifspinto-week1day4",
-            "sha": "169740e7c184bbabdb3a0ac028248800e6f98fd6",
-            "repo": {
-              "id": 1494276424,
-              "url": "https://api.github.com/repos/RuiFSP/undercover",
-              "name": "undercover"
-            }
-          },
-          "base": {
-            "ref": "main",
-            "sha": "85642c143fdc4f678e9acf23769e7f0e21dfce87",
-            "repo": {
-              "id": 1377599321,
-              "url": "https://api.github.com/repos/ed-donner/undercover",
-              "name": "undercover"
-            }
-          }
-        }
-      },
-      "public": true,
-      "created_at": "2026-12-17T22:21:46Z"
     }
   ]
 }
