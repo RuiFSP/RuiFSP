@@ -23,7 +23,7 @@
       "forks_count": 0,
       "language": "TypeScript",
       "fork": false,
-      "pushed_at": "2026-12-04T19:55:57Z",
+      "pushed_at": "2026-12-28T13:04:20Z",
       "size": 20528
     },
     {
@@ -100,8 +100,8 @@
       "forks_count": 0,
       "language": "Python",
       "fork": true,
-      "pushed_at": "2026-12-22T15:50:57Z",
-      "size": 1130
+      "pushed_at": "2026-12-27T14:39:22Z",
+      "size": 1251
     },
     {
       "name": "kedro-bike-demand-pipeline",
@@ -254,7 +254,7 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-26T16:33:20Z",
+      "pushed_at": "2026-12-27T11:31:57Z",
       "size": 8363
     },
     {
@@ -272,6 +272,33 @@
   "prs_total": 153,
   "issues_total": 9,
   "events": [
+    {
+      "id": "31534431899",
+      "type": "CreateEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 481969864,
+        "name": "RuiFSP/RuiFSP",
+        "url": "https://api.github.com/repos/RuiFSP/RuiFSP"
+      },
+      "payload": {
+        "ref": "ci/verify-workflows",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/ci/verify-workflows",
+        "master_branch": "main",
+        "description": null,
+        "pusher_type": "user"
+      },
+      "public": true,
+      "created_at": "2026-12-26T16:30:58Z"
+    },
     {
       "id": "31414851579",
       "type": "PushEvent",
@@ -437,52 +464,6 @@
       },
       "public": true,
       "created_at": "2026-12-22T14:38:01Z"
-    },
-    {
-      "id": "23896965757",
-      "type": "PullRequestEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 1377599321,
-        "name": "ed-donner/undercover",
-        "url": "https://api.github.com/repos/ed-donner/undercover"
-      },
-      "payload": {
-        "action": "merged",
-        "number": 261,
-        "pull_request": {
-          "url": "https://api.github.com/repos/ed-donner/undercover/pulls/261",
-          "id": 5839593465,
-          "number": 261,
-          "head": {
-            "ref": "share-week1day5-harness",
-            "sha": "440c7d54c4df2150b48106ddd14129db8ba2e4a1",
-            "repo": {
-              "id": 1494276424,
-              "url": "https://api.github.com/repos/RuiFSP/undercover",
-              "name": "undercover"
-            }
-          },
-          "base": {
-            "ref": "main",
-            "sha": "38be7921c2ca7c61a2e0bd7bfaa2d13e7f38cd0b",
-            "repo": {
-              "id": 1377599321,
-              "url": "https://api.github.com/repos/ed-donner/undercover",
-              "name": "undercover"
-            }
-          }
-        }
-      },
-      "public": true,
-      "created_at": "2026-12-17T22:23:38Z"
     }
   ]
 }
