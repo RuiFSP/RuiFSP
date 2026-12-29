@@ -24,7 +24,7 @@
       "language": "TypeScript",
       "fork": false,
       "pushed_at": "2026-12-28T13:04:20Z",
-      "size": 20528
+      "size": 20210
     },
     {
       "name": "advent_code_2024",
@@ -254,8 +254,8 @@
       "forks_count": 0,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-27T11:31:57Z",
-      "size": 8363
+      "pushed_at": "2026-12-28T13:49:57Z",
+      "size": 8369
     },
     {
       "name": "undercover",
@@ -272,6 +272,58 @@
   "prs_total": 153,
   "issues_total": 9,
   "events": [
+    {
+      "id": "31603484446",
+      "type": "PushEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1335668507,
+        "name": "RuiFSP/garmin_mcp",
+        "url": "https://api.github.com/repos/RuiFSP/garmin_mcp"
+      },
+      "payload": {
+        "repository_id": 1335668507,
+        "push_id": 56965667869,
+        "ref": "refs/heads/main",
+        "head": "2143a4fc2a72cc3185fe6935ca96c7d37fc30298",
+        "before": "479a332f621787fc84123039c2abab5f4eb4a993"
+      },
+      "public": true,
+      "created_at": "2026-12-27T14:39:23Z"
+    },
+    {
+      "id": "31586857739",
+      "type": "PushEvent",
+      "actor": {
+        "id": 32645151,
+        "login": "RuiFSP",
+        "display_login": "RuiFSP",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RuiFSP",
+        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
+      },
+      "repo": {
+        "id": 1457735927,
+        "name": "RuiFSP/accountable",
+        "url": "https://api.github.com/repos/RuiFSP/accountable"
+      },
+      "payload": {
+        "repository_id": 1457735927,
+        "push_id": 57140999858,
+        "ref": "refs/heads/main",
+        "head": "6ab7412a9df5e6bc2557d53752baa53c05d646cf",
+        "before": "62c1a6556ec0f27cf77f2c0746a4e2487f49dcff"
+      },
+      "public": true,
+      "created_at": "2026-12-28T13:04:20Z"
+    },
     {
       "id": "31534431899",
       "type": "CreateEvent",
@@ -416,54 +468,6 @@
       },
       "public": true,
       "created_at": "2026-12-26T16:31:03Z"
-    },
-    {
-      "id": "30975145187",
-      "type": "PushEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 1335668507,
-        "name": "RuiFSP/garmin_mcp",
-        "url": "https://api.github.com/repos/RuiFSP/garmin_mcp"
-      },
-      "payload": {
-        "repository_id": 1335668507,
-        "push_id": 55995654583,
-        "ref": "refs/heads/main",
-        "head": "479a332f621787fc84123039c2abab5f4eb4a993",
-        "before": "a2ca5fcac34524b83814fe2fcf3d479f8a75983f"
-      },
-      "public": true,
-      "created_at": "2026-12-22T15:50:58Z"
-    },
-    {
-      "id": "24422143965",
-      "type": "WatchEvent",
-      "actor": {
-        "id": 32645151,
-        "login": "RuiFSP",
-        "display_login": "RuiFSP",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/RuiFSP",
-        "avatar_url": "https://avatars.githubusercontent.com/u/32645151?"
-      },
-      "repo": {
-        "id": 1457735927,
-        "name": "RuiFSP/accountable",
-        "url": "https://api.github.com/repos/RuiFSP/accountable"
-      },
-      "payload": {
-        "action": "started"
-      },
-      "public": true,
-      "created_at": "2026-12-22T14:38:01Z"
     }
   ]
 }
