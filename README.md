@@ -33,6 +33,7 @@
 <!-- projects:readme:start -->
 | Project | Description | Stack |
 |---------|-------------|-------|
+| [**telco_churn**](https://github.com/RuiFSP/telco_churn) | Telco customer churn prediction — CatBoost with MLflow candidate tracking and champion aliases, served through a validated FastAPI endpoint | Python · CatBoost · MLflow · FastAPI · Docker Compose · uv |
 | [**undercover**](https://github.com/RuiFSP/undercover) | UnderCover travel-insurance claims platform — FastAPI claims API, React queue dashboard, AI claims agent with eval harness (AI FDE course, in progress) | Python · FastAPI · React · TypeScript · LangGraph · Claude Agent SDK · PostgreSQL · Playwright · uv |
 | [**accountable**](https://github.com/RuiFSP/accountable) | Live sales CRM for small teams — dashboard, drag-and-drop pipeline board, Supabase Auth, full test gates | Python · FastAPI · React · TypeScript · Supabase · PostgreSQL · Playwright |
 | [**llmzoomcamp-2026-final-project**](https://github.com/RuiFSP/llmzoomcamp-2026-final-project) | Portuguese food & wine RAG guide — eval harness, Docker Compose | Python · Qdrant · Flask · PostgreSQL · Grafana · GPT-4o · Docker |

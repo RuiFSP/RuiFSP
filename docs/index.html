@@ -19,7 +19,7 @@
   <meta name="description" content="Rui Pinto — ML Engineer in Lisbon building production ML systems, MLOps pipelines, and LLM/RAG apps. Deloitte AI & Data, Python, AWS/GCP, FastAPI, MLflow." />
   <meta property="og:title" content="Rui Pinto | ML Engineer — Production ML, MLOps, LLMs" />
   <!-- projects:og:start -->
-  <meta property="og:description" content="Portfolio: 5 production builds (ML, data, LLM, full-stack) with metrics, live GitHub telemetry, CV download, and contact." />
+  <meta property="og:description" content="Portfolio: 6 production builds (ML, data, LLM, full-stack) with metrics, live GitHub telemetry, CV download, and contact." />
   <!-- projects:og:end -->
   <meta property="og:image" content="https://github.com/RuiFSP.png" />
   <meta property="og:url" content="https://ruifsp.github.io/RuiFSP/" />
@@ -2507,6 +2507,12 @@
         <div class="dungeon-label"><span>Arsenal — Featured Repositories</span></div>
         <div class="repo-grid" id="featured-grid">
           <!-- projects:cards:start -->
+          <a class="repo-card" href="https://github.com/RuiFSP/telco_churn" target="_blank" rel="noopener noreferrer">
+            <h3>telco_churn</h3>
+            <p>Telco customer churn prediction — CatBoost, MLflow model registry with champion alias, FastAPI prediction service.</p>
+            <p class="repo-result">Result: train → evaluate → promote pipeline with validated prediction API and CI gates</p>
+            <p class="repo-meta"><span class="repo-stars">—</span><span class="repo-lang">Python</span></p>
+          </a>
           <a class="repo-card" href="https://github.com/RuiFSP/accountable" target="_blank" rel="noopener noreferrer">
             <h3>accountable</h3>
             <p>Sales CRM for a small team — FastAPI, React 19, Supabase Auth, drag-and-drop pipeline board.</p>
@@ -2911,6 +2917,7 @@
       // so the static HTML story (metrics, stack) is never overwritten by API descriptions.
       // projects:meta:start
       var FEATURED_META = {
+        "telco_churn": "Telco customer churn prediction — CatBoost, MLflow model registry with champion alias, FastAPI prediction service.",
         "accountable": "Sales CRM for a small team — FastAPI, React 19, Supabase Auth, drag-and-drop pipeline board.",
         "llmzoomcamp-2026-final-project": "Portuguese food & wine RAG guide — Qdrant, GPT-4o, eval harness, Docker Compose.",
         "dezoomcamp-2026-final-project": "GitHub analytics platform — Terraform, GCS, BigQuery, Bruin, Cloud Run + CI/CD.",
@@ -2918,6 +2925,7 @@
         "kedro-bike-demand-pipeline": "Next-hour bike demand — Kedro, CatBoost, Dash dashboard, Dockerised."
       };
       var FEATURED_RESULTS = {
+        "telco_churn": "Result: train → evaluate → promote pipeline with validated prediction API and CI gates",
         "accountable": "Result: live on Render with unit + E2E test gates (pytest, Vitest, Playwright)",
         "llmzoomcamp-2026-final-project": "Result: shipped end-to-end RAG app with offline eval harness ✅",
         "dezoomcamp-2026-final-project": "Result: infra-as-code analytics lakehouse, fully CI/CD'd",
